@@ -6,7 +6,7 @@ Below is a list of packages used by Piximi along with their general use. Where n
 
 Piximi was initially created with [create-react-app with typescript and redux toolkit](https://redux-toolkit.js.org/tutorials/typescript). Additional packages were installed and incorporated as needed.
 
-In general, the packages which play the largest roles are Typescript, React, Redux (as well as the Redux Toolkit wrapper), Saga, MUI, and Tensorflow.js. Proficiency is needed with each in order to understand and devlop on the codebase.
+In general, the packages which play the largest roles are Typescript, React, Redux (as well as the Redux Toolkit wrapper), Saga, MUI, and Tensorflow.js. Proficiency is needed with each in order to understand and develop on the codebase.
 
 ## React + Redux
 - [react](https://www.npmjs.com/package/react)
@@ -59,7 +59,7 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - Logger middleware for Redux actions.
     - Note: Must be last middleware in chain.
 - [redux-saga](https://redux-saga.js.org/)
-    - Redux middleware which acts as a side effect manager, for asynchronus actions and more.
+    - Redux middleware which acts as a side effect manager, for asynchronous actions and more.
 - [redux-undo](https://www.npmjs.com/package/redux-undo)
     - Higher-order reducer enabling undo/redo functionality for redux state containers.
 
@@ -129,7 +129,7 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - A DOM Testing Library for testing DOM nodes.
 - [@testing-library/jest-dom](https://testing-library.com/docs/ecosystem-jest-dom/)
     - Companion library for [Testing-Library](https://testing-library.com/).
-    - Allows the use of [Jest](https://jestjs.io/) to write tests taht assert various things about the stae of a DOM.
+    - Allows the use of [Jest](https://jestjs.io/) to write tests that assert various things about the state of a DOM.
     - Provides custom DOM element (jest) matchers used to extend jest.
 - [@testing-library/react](https://www.npmjs.com/package/@testing-library/react)
     - Companion library for [Testing-Library](https://testing-library.com/).
@@ -142,13 +142,13 @@ In general, the packages which play the largest roles are Typescript, React, Red
 
 ## Development Tools
 - [@sentry/react](https://docs.sentry.io/platforms/javascript/guides/react/)
-    - [Sentry](https://sentry.io/welcome/) provides error tracking and peformance monitoring.
+    - [Sentry](https://sentry.io/welcome/) provides error tracking and performance monitoring.
     - `@sentry/react` is an SDK enabling automatic reporting of errors and exceptions.
     - Wrapper around [@sentry/browser](https://www.npmjs.com/package/@sentry/browser) with added functionality related to React.
     - **TODO**: `@sentry/tracing` should be added?
 - (dev) [husky](https://typicode.github.io/husky/#/)
     - Git hooks.
-    - Used to lint commit messages, run tests, lint code, etc. when commiting and pushing.
+    - Used to lint commit messages, run tests, lint code, etc. when committing and pushing.
 - (dev) [lint-staged](https://www.npmjs.com/package/lint-staged)
     - Run linters against staged git files.
 - (dev) [prettier](https://prettier.io/)
@@ -166,7 +166,7 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - Provides Google [Material icons](https://fonts.google.com/icons) packaged as a set of React components.
     - Has peer dependency of `@mui/material`.
 - [@mui/lab](https://mui.com/components/about-the-lab/)
-    - Laboratory for new MUI comonents, not yet ready to move to core.
+    - Laboratory for new MUI components, not yet ready to move to core.
 - [@mui/styles](https://mui.com/styles/basics/)
     - Legacy styling solution for MUI.
     - Not compatible with React.StrictMode or React 18.
