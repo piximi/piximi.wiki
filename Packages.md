@@ -1,6 +1,6 @@
 Last updated: `12/1/2021`
 
-Below is a list of packages used by Piximi along with their general use. Where necessary, the motivation behind including a given package has been elaborated, and its integration within Piximi described.
+Below is a list of packages used by Piximi along with their general use. Where necessary, the motivation behind including a given package has been elaborated (**TODO**), and its integration within Piximi described (**TODO**).
 
 ## Primary Packages
 
