@@ -1,1 +1,1 @@
-TODO: Overarching vision of Piximi, intended audience, etc
+**TODO**: Overarching vision of Piximi, intended audience, etc
