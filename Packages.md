@@ -8,34 +8,6 @@ Piximi was initially created with [create-react-app with typescript and redux to
 
 In general, the packages which play the largest roles are Typescript, React, Redux (as well as the Redux Toolkit wrapper), Saga, MUI, and Tensorflow.js. Proficiency is needed with each in order to understand and devlop on the codebase.
 
-## Styling
-
-- [@mdi/react](https://www.npmjs.com/package/@mdi/react)
-    - React distribution for [Material Design Icons](https://materialdesignicons.com/), allowing them to be used as components.
-- [@mui/material](https://mui.com/)
-    - Component library.
-    - Usually integrated with [Material Design](https://material.io/design/introduction), but custom design systems also supported.
-    - Has peer dependencies of `@emotion/react` and `@emotion/styled`
-- [@mui/icons-material](https://mui.com/components/material-icons/)
-    - Provides Google [Material icons](https://fonts.google.com/icons) packaged as a set of React components.
-    - Has peer dependency of `@mui/material`.
-- [@mui/lab](https://mui.com/components/about-the-lab/)
-    - Laboratory for new MUI comonents, not yet ready to move to core.
-- [@mui/styles](https://mui.com/styles/basics/)
-    - Legacy styling solution for MUI.
-    - Not compatible with React.StrictMode or React 18.
-- [material-ui-popup-state](https://www.npmjs.com/package/material-ui-popup-state)
-    - Integrates with MUI.
-    - Takes care of the boilerplate for common Menu, Popover and Popper use cases.
-    - Provides a Custom React Hook that keeps track of the local state for a single popup, and functions to connect trigger, toggle, and popover/menu/popper components to the state.
-- [@emotion/react](https://www.npmjs.com/package/@emotion/react)
-    - Simple styling in React.
-    - Sub-packages of larger [Emotion](https://emotion.sh/docs/introduction) library.
-    - Needed because it's a peer dependency of `@mui/material`.
-- [@emotion/styled](https://www.npmjs.com/package/@emotion/styled)
-    - Emotion's [Styled](https://emotion.sh/docs/styled) API for `@emotion/react`.
-    - Needed because it's a peer dependency of `@mui/material`.
-
 ## React + Redux
 - [react](https://www.npmjs.com/package/react)
     - [React]((https://reactjs.org/)) is a library for creating user interfaces.
@@ -91,35 +63,6 @@ In general, the packages which play the largest roles are Typescript, React, Red
 - [redux-undo](https://www.npmjs.com/package/redux-undo)
     - Higher-order reducer enabling undo/redo functionality for redux state containers.
 
-## Tensorflow
-- [@tensorflow/tfjs](https://www.tensorflow.org/js)
-    - [TensorFlow](https://www.tensorflow.org/) for the browser.
-    - WebGL Hardware-accelerated JavaScript library for training and deploying machine learning models.
-    - The [tfjs repository](https://github.com/tensorflow/tfjs) contains the logic and scripts combining several packages, including `@tensorflow/tfjs-vis` and `@tensorflow/tfjs-node`.
-- [@tensorflow/tfjs-vis](https://github.com/tensorflow/tfjs/tree/master/tfjs-vis)
-    - Library for in browser visualization intedned for use with Tensorflow.js.
-- (dev) [@tensorflow/tfjs-node](https://github.com/tensorflow/tfjs/tree/master/tfjs-node)
-    - Native TensorFlow execution in backend JavaScript applications under the Node.js runtime.
-    - Accelerated by the TensorFlow C binary under the hood.
-    - It provides the same API as TensorFlow.js.
-
-## Testing
-- [@testing-library/dom](https://www.npmjs.com/package/@testing-library/dom)
-    - Companion library for [Testing-Library](https://testing-library.com/).
-    - A DOM Testing Library for testing DOM nodes.
-- [@testing-library/jest-dom](https://testing-library.com/docs/ecosystem-jest-dom/)
-    - Companion library for [Testing-Library](https://testing-library.com/).
-    - Allows the use of [Jest](https://jestjs.io/) to write tests taht assert various things about the stae of a DOM.
-    - Provides custom DOM element (jest) matchers used to extend jest.
-- [@testing-library/react](https://www.npmjs.com/package/@testing-library/react)
-    - Companion library for [Testing-Library](https://testing-library.com/).
-    - A React Testing Library providing testing utilities for the React DOM.
-- [@testing-library/user-event](https://www.npmjs.com/package/@testing-library/user-event)
-    - Companion library for [Testing-Library](https://testing-library.com/).
-    - `user-event` tries to simulate real events that would happen in the browser as the user interacts with it.
-- (dev) [jest-canvas-mock](https://github.com/hustcc/jest-canvas-mock#readme)
-    - Mock canvas when running unit test cases with jest.
-
 ## Typescript
 - [typescript](https://www.typescriptlang.org/)
     -Static type analysis for JavaScript.
@@ -168,6 +111,35 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - Typescript type definitions for the [uuid](https://github.com/uuidjs/uuid) package.
     - **TODO**: Move to dependencies.
 
+## Tensorflow
+- [@tensorflow/tfjs](https://www.tensorflow.org/js)
+    - [TensorFlow](https://www.tensorflow.org/) for the browser.
+    - WebGL Hardware-accelerated JavaScript library for training and deploying machine learning models.
+    - The [tfjs repository](https://github.com/tensorflow/tfjs) contains the logic and scripts combining several packages, including `@tensorflow/tfjs-vis` and `@tensorflow/tfjs-node`.
+- [@tensorflow/tfjs-vis](https://github.com/tensorflow/tfjs/tree/master/tfjs-vis)
+    - Library for in browser visualization intedned for use with Tensorflow.js.
+- (dev) [@tensorflow/tfjs-node](https://github.com/tensorflow/tfjs/tree/master/tfjs-node)
+    - Native TensorFlow execution in backend JavaScript applications under the Node.js runtime.
+    - Accelerated by the TensorFlow C binary under the hood.
+    - It provides the same API as TensorFlow.js.
+
+## Testing
+- [@testing-library/dom](https://www.npmjs.com/package/@testing-library/dom)
+    - Companion library for [Testing-Library](https://testing-library.com/).
+    - A DOM Testing Library for testing DOM nodes.
+- [@testing-library/jest-dom](https://testing-library.com/docs/ecosystem-jest-dom/)
+    - Companion library for [Testing-Library](https://testing-library.com/).
+    - Allows the use of [Jest](https://jestjs.io/) to write tests taht assert various things about the stae of a DOM.
+    - Provides custom DOM element (jest) matchers used to extend jest.
+- [@testing-library/react](https://www.npmjs.com/package/@testing-library/react)
+    - Companion library for [Testing-Library](https://testing-library.com/).
+    - A React Testing Library providing testing utilities for the React DOM.
+- [@testing-library/user-event](https://www.npmjs.com/package/@testing-library/user-event)
+    - Companion library for [Testing-Library](https://testing-library.com/).
+    - `user-event` tries to simulate real events that would happen in the browser as the user interacts with it.
+- (dev) [jest-canvas-mock](https://github.com/hustcc/jest-canvas-mock#readme)
+    - Mock canvas when running unit test cases with jest.
+
 ## Development Tools
 - [@sentry/react](https://docs.sentry.io/platforms/javascript/guides/react/)
     - [Sentry](https://sentry.io/welcome/) provides error tracking and peformance monitoring.
@@ -181,6 +153,34 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - Run linters against staged git files.
 - (dev) [prettier](https://prettier.io/)
     - Opinionated code formatter, enforcing consistent code styling by parsing the code and re-printing it with its own rules.
+
+## Styling
+
+- [@mdi/react](https://www.npmjs.com/package/@mdi/react)
+    - React distribution for [Material Design Icons](https://materialdesignicons.com/), allowing them to be used as components.
+- [@mui/material](https://mui.com/)
+    - Component library.
+    - Usually integrated with [Material Design](https://material.io/design/introduction), but custom design systems also supported.
+    - Has peer dependencies of `@emotion/react` and `@emotion/styled`
+- [@mui/icons-material](https://mui.com/components/material-icons/)
+    - Provides Google [Material icons](https://fonts.google.com/icons) packaged as a set of React components.
+    - Has peer dependency of `@mui/material`.
+- [@mui/lab](https://mui.com/components/about-the-lab/)
+    - Laboratory for new MUI comonents, not yet ready to move to core.
+- [@mui/styles](https://mui.com/styles/basics/)
+    - Legacy styling solution for MUI.
+    - Not compatible with React.StrictMode or React 18.
+- [material-ui-popup-state](https://www.npmjs.com/package/material-ui-popup-state)
+    - Integrates with MUI.
+    - Takes care of the boilerplate for common Menu, Popover and Popper use cases.
+    - Provides a Custom React Hook that keeps track of the local state for a single popup, and functions to connect trigger, toggle, and popover/menu/popper components to the state.
+- [@emotion/react](https://www.npmjs.com/package/@emotion/react)
+    - Simple styling in React.
+    - Sub-packages of larger [Emotion](https://emotion.sh/docs/introduction) library.
+    - Needed because it's a peer dependency of `@mui/material`.
+- [@emotion/styled](https://www.npmjs.com/package/@emotion/styled)
+    - Emotion's [Styled](https://emotion.sh/docs/styled) API for `@emotion/react`.
+    - Needed because it's a peer dependency of `@mui/material`.
 
 ## Canvas
 - [konva](https://konvajs.org/)
