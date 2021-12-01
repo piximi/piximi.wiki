@@ -1,12 +1,12 @@
-# Packages
+Last updated: `12/1/2021`
 
 Below is a list of packages used by `Piximi` along with their general use. Where necessary, the motivation behind including a given package has been elaborated, and its integration within `Piximi` described.
+
+## Primary Packages
 
 `Piximi` was initially created with [create-react-app with typescript and redux toolkit](https://redux-toolkit.js.org/tutorials/typescript). Additional packages were installed and incorporated as needed.
 
 In general, the packages which play the largest roles are Typescript, React, Redux (as well as the Redux Toolkit wrapper), Saga, MUI, and Tensorflow.js. Proficiency is needed with each in order to understand and devlop on the codebase.
-
-List last updated: `12/1/2021`
 
 ## Styling
 
