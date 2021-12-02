@@ -97,7 +97,6 @@ In general, the packages which play the largest roles are Typescript, React, Red
 - [@types/lodash](https://www.npmjs.com/package/@types/lodash)
     - Typescript type definitions for [Lo-Dash](https://lodash.com/).
     - For use with the `lodash` package.
-
 - [@types/underscore](https://www.npmjs.com/package/@types/underscore)
     - Typescript type definitions for [Underscore](https://underscorejs.org/).
     - For use with the `underscore` package.
