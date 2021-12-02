@@ -83,33 +83,26 @@ In general, the packages which play the largest roles are Typescript, React, Red
 - [@types/react-dom](https://www.npmjs.com/package/@types/react-dom)
     - Typescript type definitions for [React](https://reactjs.org/).
     - For use with the `react-dom` package.
-- (dev) [@types/react](https://www.npmjs.com/package/@types/react)
+- [@types/react](https://www.npmjs.com/package/@types/react)
     - Typescript type definitions for [React](https://reactjs.org/).
     - For use with the `react` package.
-    - **TODO**: Move to dependencies.
-- (dev) [@types/react-color](https://www.npmjs.com/package/@types/react-color)
+- [@types/react-color](https://www.npmjs.com/package/@types/react-color)
     - Typescript type definitions for the [react-color](https://github.com/casesandberg/react-color/) package.
-    - **TODO**: Delete, since it already exists in dependencies.
-- (dev) [@types/react-redux](https://www.npmjs.com/package/@types/react-redux)
+- [@types/react-redux](https://www.npmjs.com/package/@types/react-redux)
     - Typescript type definitions for the [react-redux](https://github.com/reduxjs/react-redux) package.
-    - **TODO**: Move to dependencies.
-- (dev) [@types/react-vis](https://www.npmjs.com/package/@types/react-vis)
+- [@types/react-vis](https://www.npmjs.com/package/@types/react-vis)
     - Typescript type definitions for the [react-vis](https://github.com/uber/react-vis#readme) package.
-    - **TODO**: Move to dependencies.
-- (dev) [@types/redux-logger](https://www.npmjs.com/package/@types/redux-logger)
+- [@types/redux-logger](https://www.npmjs.com/package/@types/redux-logger)
     - Typescript type definitions for the [redux-logger](https://github.com/LogRocket/redux-logger) package.
-    - **TODO**: Move to dependencies.
-- (dev) [@types/lodash](https://www.npmjs.com/package/@types/lodash)
+- [@types/lodash](https://www.npmjs.com/package/@types/lodash)
     - Typescript type definitions for [Lo-Dash](https://lodash.com/).
     - For use with the `lodash` package.
-    - **TODO**: Move to dependencies.
-- (dev) [@types/underscore](https://www.npmjs.com/package/@types/underscore)
+
+- [@types/underscore](https://www.npmjs.com/package/@types/underscore)
     - Typescript type definitions for [Underscore](https://underscorejs.org/).
     - For use with the `underscore` package.
-    - **TODO**: Move to dependencies.
-- (dev) [@types/uuid](https://www.npmjs.com/package/@types/uuid)
+- [@types/uuid](https://www.npmjs.com/package/@types/uuid)
     - Typescript type definitions for the [uuid](https://github.com/uuidjs/uuid) package.
-    - **TODO**: Move to dependencies.
 
 ## Tensorflow
 - [@tensorflow/tfjs](https://www.tensorflow.org/js)
