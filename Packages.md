@@ -39,7 +39,7 @@ In general, the packages which play the largest roles are Typescript, React, Red
 - (canvas) [react-konva-utils](https://www.npmjs.com/package/react-konva-utils)
     - Components and hooks for react-konva apps.
     - Has peer dependencies of `konva` and `react-konva`.
-- [use-dropbox-chooser]
+- [use-dropbox-chooser](https://www.npmjs.com/package/use-dropbox-chooser)
     - React hook for dropbox file chooser.
 - [use-image](https://www.npmjs.com/package/use-image)
     - Custom React Hook for loading images.
