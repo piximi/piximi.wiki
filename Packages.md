@@ -23,6 +23,7 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - A [React hook](https://reactjs.org/docs/hooks-intro.html) that handles fetches, mutations, cancellations, and [API race conditions](https://sebastienlorber.com/handling-api-request-race-conditions-in-react)
 - [react-color](http://casesandberg.github.io/react-color/)
     - A Collection of 13 Color Pickers (e.g. Sketch, Photoshop, Chrome, Github, Twitter, Material Design)
+    - Piximi: used to pick colors for categories (classification labels)
 - [react-dnd](https://react-dnd.github.io/react-dnd/about)
     - Set of utilities for implementing Drag and drop interfaces in React.
 - [react-dnd-html5-backend](https://react-dnd.github.io/react-dnd/about)
