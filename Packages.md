@@ -35,7 +35,7 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - A [React hook](https://reactjs.org/docs/hooks-intro.html) for using keyboard shortcuts in components.
     - Hook version of [hotkeys](https://github.com/jaywcjlove/hotkeys) package.
     - Piximi: used for keyboard shortcuts within the annotator for common tasks.
-    - TODO: integrate app-wide (e.g. keyboard shortcut for classifying images with numpad).
+    - **TODO**: integrate app-wide (e.g. keyboard shortcut for classifying images with numpad).
 - [react-i18next](https://www.npmjs.com/package/react-i18next)
     - React integration with i18next.
     - Piximi: not currently used to any meaningful degree.
