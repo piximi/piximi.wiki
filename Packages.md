@@ -24,16 +24,20 @@ In general, the packages which play the largest roles are Typescript, React, Red
 - [react-color](http://casesandberg.github.io/react-color/)
     - A Collection of 13 Color Pickers (e.g. Sketch, Photoshop, Chrome, Github, Twitter, Material Design)
     - Piximi: used to pick colors for categories (classification labels)
-- React DND
-    - [react-dnd](https://react-dnd.github.io/react-dnd/about)
+- [React DND](https://react-dnd.github.io/react-dnd/about)
+    - [react-dnd](https://www.npmjs.com/package/react-dnd)
         - Set of utilities for implementing Drag and drop interfaces in React.
     - [react-dnd-html5-backend](https://react-dnd.github.io/react-dnd/about)
         - Enables `react-dnd` to access the [HTML 5 Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API).
+    - Piximi: used for dragging and dropping files into and within the annotator.
 - [react-hotkeys-hook](https://react-hotkeys-hook.vercel.app/)
     - A [React hook](https://reactjs.org/docs/hooks-intro.html) for using keyboard shortcuts in components.
     - Hook version of [hotkeys](https://github.com/jaywcjlove/hotkeys) package.
+    - Piximi: used for keyboard shortcuts within the annotator for common tasks.
 - [react-i18next](https://www.npmjs.com/package/react-i18next)
     - React integration with i18next.
+    - Piximi: not currently used to any meaningful degree.
+    - **TODO**: remove (for now), or work to integrate it app-wide.
 - (canvas) [react-konva](https://www.npmjs.com/package/react-konva)
     - Canvas oriented library for drawing complex canvas graphics using React.
     - It provides declarative and reactive bindings to the [Konva Framework](https://konvajs.org/).
