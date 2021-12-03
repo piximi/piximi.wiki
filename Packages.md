@@ -44,14 +44,17 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - Canvas oriented library for drawing complex canvas graphics using React.
     - It provides declarative and reactive bindings to the [Konva Framework](https://konvajs.org/).
     - Is a peer dependency of the `konva` package.
+    - Piximi: Used by the annotator for working with HTML5 canvas library.
 - (canvas) [react-konva-utils](https://www.npmjs.com/package/react-konva-utils)
     - Components and hooks for react-konva apps.
     - Has peer dependencies of `konva` and `react-konva`.
    - **TODO**: REMOVE, not used.
 - [use-dropbox-chooser](https://www.npmjs.com/package/use-dropbox-chooser)
     - React hook for dropbox file chooser.
+    - Piximi: Used in `UploadButton` component for uploading images directly from [Dropbox](https://www.dropbox.com/).
 - [use-image](https://www.npmjs.com/package/use-image)
     - Custom React Hook for loading images.
+    - Piximi: Used to create DOM image elements with passed in url, and pass the resulting element to Konva.
 - [use-sound](https://www.npmjs.com/package/use-sound)
     - Custom React Hook for sound effects.
 - [victory](https://formidable.com/open-source/victory/)
