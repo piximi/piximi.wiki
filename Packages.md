@@ -57,8 +57,11 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - Piximi: Used to create DOM image elements with passed in url, and pass the resulting element to Konva.
 - [use-sound](https://www.npmjs.com/package/use-sound)
     - Custom React Hook for sound effects.
+    - Piximi: Used in the annotator for sound effects. Loads mp3s and plays them when creating/deleting annotations.
+    - **TODO**: Implement app-wide (e.g. training complete).
 - [victory](https://formidable.com/open-source/victory/)
     - React.js components for modular charting and data visualization.
+    - **TODO**: REMOVE, not used.
 - [@reduxjs/toolkit](https://redux-toolkit.js.org/)
     - The official, opinionated, batteries-included toolset for efficient Redux development.
     - Wrapper around [Redux](https://redux.js.org/), which offers an opinionated, batteries-included toolset and API.
