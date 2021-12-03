@@ -30,10 +30,12 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - [react-dnd-html5-backend](https://react-dnd.github.io/react-dnd/about)
         - Enables `react-dnd` to access the [HTML 5 Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API).
     - Piximi: used for dragging and dropping files into and within the annotator.
+    - **TODO**: integrate app-wide (e.g. dragging and dropping images into and within within the image grid).
 - [react-hotkeys-hook](https://react-hotkeys-hook.vercel.app/)
     - A [React hook](https://reactjs.org/docs/hooks-intro.html) for using keyboard shortcuts in components.
     - Hook version of [hotkeys](https://github.com/jaywcjlove/hotkeys) package.
     - Piximi: used for keyboard shortcuts within the annotator for common tasks.
+    - TODO: integrate app-wide (e.g. keyboard shortcut for classifying images with numpad).
 - [react-i18next](https://www.npmjs.com/package/react-i18next)
     - React integration with i18next.
     - Piximi: not currently used to any meaningful degree.
