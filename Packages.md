@@ -24,10 +24,11 @@ In general, the packages which play the largest roles are Typescript, React, Red
 - [react-color](http://casesandberg.github.io/react-color/)
     - A Collection of 13 Color Pickers (e.g. Sketch, Photoshop, Chrome, Github, Twitter, Material Design)
     - Piximi: used to pick colors for categories (classification labels)
-- [react-dnd](https://react-dnd.github.io/react-dnd/about)
-    - Set of utilities for implementing Drag and drop interfaces in React.
-- [react-dnd-html5-backend](https://react-dnd.github.io/react-dnd/about)
-    - Enables `react-dnd` to access the [HTML 5 Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API).
+- React DND
+    - [react-dnd](https://react-dnd.github.io/react-dnd/about)
+        - Set of utilities for implementing Drag and drop interfaces in React.
+    - [react-dnd-html5-backend](https://react-dnd.github.io/react-dnd/about)
+        - Enables `react-dnd` to access the [HTML 5 Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API).
 - [react-hotkeys-hook](https://react-hotkeys-hook.vercel.app/)
     - A [React hook](https://reactjs.org/docs/hooks-intro.html) for using keyboard shortcuts in components.
     - Hook version of [hotkeys](https://github.com/jaywcjlove/hotkeys) package.
