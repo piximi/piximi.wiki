@@ -193,6 +193,7 @@ In general, the packages which play the largest roles are Typescript, React, Red
 - [konva](https://konvajs.org/)
     - HTML5 2d Canvas library for desktop and mobile applications.
     - Used alongside `react-konva` and `react-konva-utils`.
+    - **TODO**: Evaluate `draggable: true` against React DND.
 - (dev) [canvas](https://www.npmjs.com/package/canvas)
     - A [Cairo](https://www.cairographics.org/)-backed Canvas implementation for Node.js.
 
