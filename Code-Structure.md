@@ -1,3 +1,5 @@
+# Packages
+
 Last updated: `12/1/2021`
 
 Below is a list of packages used by Piximi along with their general use. Where necessary, the motivation behind including a given package has been elaborated (**TODO**), and its integration within Piximi described (**TODO**).
@@ -248,3 +250,9 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - General purpose 3D library.
 - [web-vitals](https://github.com/GoogleChrome/web-vitals)
     - The web-vitals library is a tiny (~1K), modular library for measuring all the [Web Vitals](https://web.dev/vitals/) metrics on real users, in a way that accurately matches how they're measured by Chrome and reported to other Google tools.
+
+# Classifier
+
+## Sagas
+
+Although the `createSlice` functionality of `redux-toolkit` neatly places all reducers in one easy to see place, there are additional side effects of action dispatches. This is due to the use of the `saga` middleware. `src/store/sagas/rootSaga.ts` combines various watchers, all of which are currently related to the classifier model. These on certain action dispatches, these watchers are notified and in turn call appropriate functions in order to perform some work, usually asynchronously. The reducer responsible for the action is then triggered, as in the normal redux flow.
