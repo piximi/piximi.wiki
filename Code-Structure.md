@@ -1,5 +1,5 @@
 # Packages
-## Sagas
+
 Last updated: `12/1/2021`
 
 Below is a list of packages used by Piximi along with their general use. Where necessary, the motivation behind including a given package has been elaborated (**TODO**), and its integration within Piximi described (**TODO**).
@@ -81,7 +81,7 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - Piximi: Used throughout the app to log action dispatches to console.
 - [redux-saga](https://redux-saga.js.org/)
     - Redux middleware which acts as a side effect manager, for asynchronous actions and more.
-    - Piximi: Used by the classifier
+    - Piximi: Used by the classifier. See [Classifier/Sagas](https://github.com/piximi/prototype/wiki/Code-Structure#sagas).
 - [redux-undo](https://www.npmjs.com/package/redux-undo)
     - Higher-order reducer enabling undo/redo functionality for redux state containers.
 
