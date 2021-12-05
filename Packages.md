@@ -13,8 +13,10 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - [React]((https://reactjs.org/)) is a library for creating user interfaces.
     - The `react` package contains only the functionality necessary to define React components.
     - It is used together with a React renderer, `react-dom`, which targets the web.
+    - Piximi: Used throughout the app.
 - [react-dom](https://www.npmjs.com/package/react-dom)
     - Entry point to the DOM and server renderers for React.
+    - Piximi: Used throughout the app.
 - [react-scripts](https://www.npmjs.com/package/react-scripts)
     - Includes scripts and configuration used by [Create React App](https://github.com/facebook/create-react-app).
 - [@react-hook/resize-observer](https://www.npmjs.com/package/@react-hook/resize-observer)
@@ -66,15 +68,18 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - The official, opinionated, batteries-included toolset for efficient Redux development.
     - Wrapper around [Redux](https://redux.js.org/), which offers an opinionated, batteries-included toolset and API.
     - Helps slim down boilerplate redux code, and simplify configuration of the store.
+    - Piximi: Used throughout the app.
 - [react-redux](https://react-redux.js.org/)
-    - Bindings for [Redux](https://redux.js.org/).
-    - Has peer dependency of `@reuxjs/toolkit`.
+    - React bindings for [Redux](https://redux.js.org/).
+    - Has peer dependency of `@reduxjs/toolkit`.
     - Its [purpose](https://blog.isquaredsoftware.com/2018/11/react-redux-history-implementation/) is to subscribe to the store, check to see if the data a component wants has changed, and re-render the component if so.
 - [redux-logger](https://www.npmjs.com/package/redux-logger)
     - Logger middleware for Redux actions.
     - Note: Must be last middleware in chain.
+    - Piximi: Used throughout the app to log action dispatches to console.
 - [redux-saga](https://redux-saga.js.org/)
     - Redux middleware which acts as a side effect manager, for asynchronous actions and more.
+    - Piximi: Used by the classifier
 - [redux-undo](https://www.npmjs.com/package/redux-undo)
     - Higher-order reducer enabling undo/redo functionality for redux state containers.
 
