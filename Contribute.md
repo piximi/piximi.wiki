@@ -85,10 +85,11 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - Piximi: Used by the classifier. See [Sagas](https://github.com/piximi/prototype/wiki/Code-Structure#sagas).
 - [redux-undo](https://www.npmjs.com/package/redux-undo)
     - Higher-order reducer enabling undo/redo functionality for redux state containers.
+    - **TODO**: Not used.
 
 ## Typescript
-- [typescript](https://www.typescriptlang.org/)
-    -Static type analysis for JavaScript.
+- [typescript](https://www.typescriptlang.org/) 
+    - Static type analysis for JavaScript.
 
 ### Types
 - [@types/file-saver](https://www.npmjs.com/package/@types/file-saver)
@@ -131,14 +132,19 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - [TensorFlow](https://www.tensorflow.org/) for the browser.
     - WebGL Hardware-accelerated JavaScript library for training and deploying machine learning models.
     - The [tfjs repository](https://github.com/tensorflow/tfjs) contains the logic and scripts combining several packages, including `@tensorflow/tfjs-vis` and `@tensorflow/tfjs-node`.
+    - Piximi: Used by the classifier and segmenter to train models, and perform inference.
 - [@tensorflow/tfjs-vis](https://github.com/tensorflow/tfjs/tree/master/tfjs-vis)
-    - Library for in browser visualization intedned for use with Tensorflow.js.
+    - Library for in browser visualization intended for use with Tensorflow.js.
+    - Piximi: Used by the classifier and segmenter to visualize model performance in training.
 - (dev) [@tensorflow/tfjs-node](https://github.com/tensorflow/tfjs/tree/master/tfjs-node)
     - Native TensorFlow execution in backend JavaScript applications under the Node.js runtime.
     - Accelerated by the TensorFlow C binary under the hood.
     - It provides the same API as TensorFlow.js.
 
 ## Testing
+
+The state of testing within Piximi is not currently built out. The short-term plan is to begin implementing unit tests ; while the longer term plan is to move to continuous integration and test-driven development.
+
 - [@testing-library/dom](https://www.npmjs.com/package/@testing-library/dom)
     - Companion library for [Testing-Library](https://testing-library.com/).
     - A DOM Testing Library for testing DOM nodes.
