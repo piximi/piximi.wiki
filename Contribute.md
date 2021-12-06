@@ -124,6 +124,7 @@ In general, the packages which play the largest roles are Typescript, React, Red
 - [@types/underscore](https://www.npmjs.com/package/@types/underscore)
     - Typescript type definitions for [Underscore](https://underscorejs.org/).
     - For use with the `underscore` package.
+    - **TODO**: REMOVE, replace usage with lodash.
 - [@types/uuid](https://www.npmjs.com/package/@types/uuid)
     - Typescript type definitions for the [uuid](https://github.com/uuidjs/uuid) package.
 
@@ -225,7 +226,7 @@ Pixmi makes heavy use of [MUI](https://mui.com) for styling.
     - Piximi: Used throughout application, particularly in the annotator.
 - [underscore](https://underscorejs.org/)
     - Functional programming helper library.
-    - **TODO**: Remove, as lodash is a superset of underscore.
+    - **TODO**: REMOVE, and replace usage with lodash (since it is a superset of underscore).
 - [numeral](http://numeraljs.com/)
     - Format and manipulate numbers.
 - [uuid](https://www.npmjs.com/package/uuid)
