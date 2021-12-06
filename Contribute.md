@@ -229,43 +229,55 @@ Pixmi makes heavy use of [MUI](https://mui.com) for styling.
     - **TODO**: REMOVE, and replace usage with lodash (since it is a superset of underscore).
 - [numeral](http://numeraljs.com/)
     - Format and manipulate numbers.
+    - Piximi: Used for some minor string formatting.
 - [uuid](https://www.npmjs.com/package/uuid)
     - For the creation of [RFC4122](https://www.ietf.org/rfc/rfc4122.txt) UUIDs
+    - Piximi: Used throughout the application to assign categories and images unique ids.
 - [i18next](https://www.i18next.com/)
     - Internationalization-framework.
+    - **TODO**: REMOVE, or work to integrate it.
 - [clsx](https://www.npmjs.com/package/clsx)
     - Utility for constructing `className` strings, conditionally.
+    - **TODO**: REMOVE, not used.
 - [resize-observer-polyfill](https://www.npmjs.com/package/resize-observer-polyfill)
     - A polyfill for the [Resize Observer API](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver).
-    - Note: might be redundant with `@react-hook/resize-observer`
+    - **TODO**: REMOVE, not used and made redundant by `@react-hook/resize-observer`
 
 ### File Utilities
 - [file-saver](https://www.npmjs.com/package/file-saver)
     - Package for [FileSaver.js](https://github.com/eligrey/FileSaver.js)
     - [Saving generated files on the client-side](https://eligrey.com/blog/saving-generated-files-on-the-client-side/).
+    - Piximi: Used by the annotator to save annotations and project files.
 - [jszip](https://www.npmjs.com/package/jszip)
     - A library for creating, reading and editing .zip files with JavaScript.
+    - Piximi: Used by the annotator for exporting annotations.
 
 ### Image Utilities
 - [image-js](https://www.npmjs.com/package/image-js)
     - Advanced image processing and manipulation in JavaScript.
+    - Piximi: Used by the annotator for the bulk of its image processing.
 
 ### Algorithm Utilities
 - [marchingsquares](https://www.npmjs.com/package/marchingsquares)
     - A JavaScript implementation of the [Marching Squares](https://en.wikipedia.org/wiki/Marching_squares) algorithm featuring IsoLines and IsoBand computation.
+    - Piximi: Used by the annotator to generate isolines for image contours.
+    - **TODO**: REMOVE, no longer used.
 - [ngraph](https://github.com/anvaka/ngraph)
     - Set of graph related algorithms.
     - [ngraph.graph](https://www.npmjs.com/package/ngraph.graph)
         - Graph data structure.
     - [ngraph.path](https://github.com/anvaka/ngraph.path)
         - Fast path finding for arbitrary graphs.
+    - Piximi: Used in the annotator for the magnetic annotation tool.
 - [ts-priority-queue](https://www.npmjs.com/package/ts-priority-queue)
     - Provides an O(log n) approach to priority queue insertions and removals.
     - Written for use with Typescript.
+    - Pixmi: Used in the annotator.
 
 ## Misc
 - [three](https://threejs.org/)
     - General purpose 3D library.
+    - **TODO**: REMOVE, not used.
 - [web-vitals](https://github.com/GoogleChrome/web-vitals)
     - The web-vitals library is a tiny (~1K), modular library for measuring all the [Web Vitals](https://web.dev/vitals/) metrics on real users, in a way that accurately matches how they're measured by Chrome and reported to other Google tools.
 
