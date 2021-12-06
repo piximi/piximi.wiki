@@ -82,7 +82,7 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - Piximi: Used throughout the app to log action dispatches to console.
 - [redux-saga](https://redux-saga.js.org/)
     - Redux middleware which acts as a side effect manager, for asynchronous actions and more.
-    - Piximi: Used by the classifier. See [Classifier/Sagas](https://github.com/piximi/prototype/wiki/Code-Structure#sagas).
+    - Piximi: Used by the classifier. See [Sagas](https://github.com/piximi/prototype/wiki/Code-Structure#sagas).
 - [redux-undo](https://www.npmjs.com/package/redux-undo)
     - Higher-order reducer enabling undo/redo functionality for redux state containers.
 
