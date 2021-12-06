@@ -1,3 +1,7 @@
+# Contributing
+
+**TODO**: Details on how to contribute: process and areas that need the most work.
+
 # Packages
 
 Last updated: `12/1/2021`
@@ -257,7 +261,3 @@ In general, the packages which play the largest roles are Typescript, React, Red
 ## Sagas
 
 Although the `createSlice` functionality of redux toolkit neatly places all reducers in one easy to see place, there are additional side effects of action dispatches. This is due to the use of the saga middleware. `src/store/sagas/rootSaga.ts` combines various effects which watch for actions, all of which are currently related to the classifier model. On certain action dispatches, these watchers are notified and in turn call appropriate functions in order to perform some work. The benefit of this is that the work is done asynchronously. Therefore, concurrent to the work being performed by the saga middleware, the reducer responsible for the action is triggered, as in the normal redux flow.
-
-# Contributing
-
-**TODO**: Details on how to contribute: process and areas that need the most work.
