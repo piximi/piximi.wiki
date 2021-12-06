@@ -71,6 +71,7 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - Wrapper around [Redux](https://redux.js.org/), which offers an opinionated, batteries-included toolset and API.
     - Helps slim down boilerplate redux code, and simplify configuration of the store.
     - Piximi: Used throughout the app.
+    - NOTE: Redux toolkit comes with [thunk](https://github.com/reduxjs/redux-thunk), which has little to no use within Piximi. Instead, the use of `saga` is favored.
 - [react-redux](https://react-redux.js.org/)
     - React bindings for [Redux](https://redux.js.org/).
     - Has peer dependency of `@reduxjs/toolkit`.
