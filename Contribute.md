@@ -43,7 +43,7 @@ In general, the packages which play the largest roles are Typescript, React, Red
 - [react-i18next](https://www.npmjs.com/package/react-i18next)
     - React integration with i18next.
     - Piximi: not currently used to any meaningful degree.
-    - **TODO**: remove (for now), or work to integrate it app-wide.
+    - **TODO**: REMOVE (for now), or work to integrate it app-wide.
 - (canvas) [react-konva](https://www.npmjs.com/package/react-konva)
     - Canvas oriented library for drawing complex canvas graphics using React.
     - It provides declarative and reactive bindings to the [Konva Framework](https://konvajs.org/).
@@ -142,7 +142,6 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - It provides the same API as TensorFlow.js.
 
 ## Testing
-
 The state of testing within Piximi is not currently built out. The short-term plan is to begin implementing unit tests ; while the longer term plan is to move to continuous integration and test-driven development.
 
 - [@testing-library/dom](https://www.npmjs.com/package/@testing-library/dom)
@@ -176,25 +175,13 @@ The state of testing within Piximi is not currently built out. The short-term pl
     - Opinionated code formatter, enforcing consistent code styling by parsing the code and re-printing it with its own rules.
 
 ## Styling
+Pixmi makes heavy use of [MUI](https://mui.com) for styling.
 
-- [@mdi/react](https://www.npmjs.com/package/@mdi/react)
-    - React distribution for [Material Design Icons](https://materialdesignicons.com/), allowing them to be used as components.
 - [@mui/material](https://mui.com/)
     - Component library.
     - Usually integrated with [Material Design](https://material.io/design/introduction), but custom design systems also supported.
     - Has peer dependencies of `@emotion/react` and `@emotion/styled`
-- [@mui/icons-material](https://mui.com/components/material-icons/)
-    - Provides Google [Material icons](https://fonts.google.com/icons) packaged as a set of React components.
-    - Has peer dependency of `@mui/material`.
-- [@mui/lab](https://mui.com/components/about-the-lab/)
-    - Laboratory for new MUI components, not yet ready to move to core.
-- [@mui/styles](https://mui.com/styles/basics/)
-    - Legacy styling solution for MUI.
-    - Not compatible with React.StrictMode or React 18.
-- [material-ui-popup-state](https://www.npmjs.com/package/material-ui-popup-state)
-    - Integrates with MUI.
-    - Takes care of the boilerplate for common Menu, Popover and Popper use cases.
-    - Provides a Custom React Hook that keeps track of the local state for a single popup, and functions to connect trigger, toggle, and popover/menu/popper components to the state.
+    - Piximi: Used application-wide for various components (e.g. buttons, dialogs, inputs, etc.), and for defining styling themes for them.
 - [@emotion/react](https://www.npmjs.com/package/@emotion/react)
     - Simple styling in React.
     - Sub-packages of larger [Emotion](https://emotion.sh/docs/introduction) library.
@@ -202,20 +189,43 @@ The state of testing within Piximi is not currently built out. The short-term pl
 - [@emotion/styled](https://www.npmjs.com/package/@emotion/styled)
     - Emotion's [Styled](https://emotion.sh/docs/styled) API for `@emotion/react`.
     - Needed because it's a peer dependency of `@mui/material`.
+- [@mui/styles](https://mui.com/styles/basics/)
+    - Legacy styling solution for MUI.
+    - Not compatible with React.StrictMode or React 18.
+    - Piximi: Although it is considered Legacy by MUI, Piximi currently makes heavy use of `@mui/styles` for defining the styles (CSS) that the themes from `@mui/material` rely on.
+- [@mui/lab](https://mui.com/components/about-the-lab/)
+    - Laboratory for new MUI components, not yet ready to move to MUI core.
+    - Pixmi: Used for various segmenter related components, non of which are yet integrated into the application.
+- [material-ui-popup-state](https://www.npmjs.com/package/material-ui-popup-state)
+    - Integrates with MUI.
+    - Takes care of the boilerplate for common Menu, Popover and Popper use cases.
+    - Provides a Custom React Hook that keeps track of the local state for a single popup, and functions to connect trigger, toggle, and popover/menu/popper components to the state.
+    - Pixmi: used throughout application.
+- [@mui/icons-material](https://mui.com/components/material-icons/)
+    - Provides Google [Material icons](https://fonts.google.com/icons) packaged as a set of MUI [SvgIcon](https://mui.com/api/svg-icon/) components.
+    - Has peer dependency of `@mui/material`.
+    - Pixmi: Used throughout application for various icons.
+- [@mdi/react](https://www.npmjs.com/package/@mdi/react)
+    - React distribution for [Material Design Icons](https://materialdesignicons.com/), allowing them to be used as components.
+    - **TODO**: REMOVE, not used.
 
 ## Canvas
 - [konva](https://konvajs.org/)
     - HTML5 2d Canvas library for desktop and mobile applications.
-    - Used alongside `react-konva` and `react-konva-utils`.
+    - Used alongside `react-konva`.
     - **TODO**: Evaluate `draggable: true` against React DND.
+    - Pixmi: Used heavily by the annotator for various type definitions needed for the use of `react-konva`.
 - (dev) [canvas](https://www.npmjs.com/package/canvas)
     - A [Cairo](https://www.cairographics.org/)-backed Canvas implementation for Node.js.
+    - **TODO**: REMOVE, not used.
 
 ## Utilities
 - [lodash](https://lodash.com/)
     - A utility library.
+    - Piximi: Used throughout application, particularly in the annotator.
 - [underscore](https://underscorejs.org/)
     - Functional programming helper library.
+    - **TODO**: Remove, as lodash is a superset of underscore.
 - [numeral](http://numeraljs.com/)
     - Format and manipulate numbers.
 - [uuid](https://www.npmjs.com/package/uuid)
