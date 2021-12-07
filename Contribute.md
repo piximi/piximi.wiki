@@ -256,6 +256,7 @@ Although the `createSlice` functionality of redux toolkit neatly places all redu
 ### Saga Example - fit
 
 **src/index.tsx**
+
 The main `index.tsx` file wraps the main application with a `Provider` from `react-redux`, passing in `productionStore`
 
 ```src/index.tsx
@@ -270,6 +271,7 @@ The main `index.tsx` file wraps the main application with a `Provider` from `rea
 ```
 
 **src/store/stores/productionStore.ts**
+
 `productionStore` is a redux store that is configured with a reducers, and a set of Middleware which includes the saga middleware. The reducer is a typical redux reducer produced with redux toolkit. Saga is then run on `rootSaga` (explained below).
 
 ```src/store/stores/productionStore.ts
@@ -291,6 +293,7 @@ The main `index.tsx` file wraps the main application with a `Provider` from `rea
 ```
 
 **src/store/reducer/reducer.ts**
+
 The reducer passed in to `productionStore` is a combination of reducers from various store slices created with redux toolkit. Of particular interest to the `fit` flow is the `classifierSlice`.
 
 ```src/store/reducer/reducer.ts
@@ -306,6 +309,7 @@ The reducer passed in to `productionStore` is a combination of reducers from var
 ```
 
 **src/store/slices/classifierSlice.ts**
+
 Redux toolkit is used to create the `classifierSlice`, which has a set of `reducers`, including `fit`. Again, this is the typical redux flow. When an action is dispatched with type `"classfier/fit"`, the `fit` reducer receives it and the current state. Here it seems as though the state is modified directly, which is not allowed by redux since state should be immutable, but redux toolkit is using Immer in the background, so the state is not *actually* mutated. Instead the new state is returned.
 
 ```src/store/slices/classifierSlice.ts
@@ -328,6 +332,7 @@ Redux toolkit is used to create the `classifierSlice`, which has a set of `reduc
 ```
 
 **src/store/sagas/rootSaga.ts**
+
 The `fit` reducer in `classifierSlice` is not the only part of the code interested in `"classifier/fit"` actions. Here we have the `rootSaga` which is a combination of various sagas that watch for actions, including the `watchFitSaga`.
 
 ```src/store/sagas/rootSaga.ts
@@ -343,6 +348,7 @@ The `fit` reducer in `classifierSlice` is not the only part of the code interest
 ```
 
 **src/store/sagas/classifier/watchFitSaga.ts**
+
 The `watchFitSaga` listens for `classfierSlice.actions.fit.type`, which is the action of type `"classfier/fit"`. When this action is dispatched `fitSaga` is called.
 
 ```src/store/sagas/classifier/watchFitSaga.ts
@@ -352,6 +358,7 @@ The `watchFitSaga` listens for `classfierSlice.actions.fit.type`, which is the a
 ```
 
 **src/store/sagas/classifier/fitSaga.ts**
+
 `fitSaga` performs work related to fitting the classifier. As part of the work it calls `fit`.
 
 ```src/store/sagas/classifier/fitSaga.ts
@@ -362,6 +369,7 @@ The `watchFitSaga` listens for `classfierSlice.actions.fit.type`, which is the a
 ```
 
 **src/store/coroutines/classifier/fit.ts**
+
 `fit` is defined in `src/store/coroutines`. Notice that it is an `async` function that returns a `Promise`. This is the benefit of using Saga. While `classifierSlice.reducers.fit` does its work synchronously, the `fitSaga` is run asynchronously. This means that we can keep interacting with the UI while the model is fitting in the background.
 
 ```src/store/coroutines/classifier/fit.ts
@@ -386,6 +394,7 @@ The `watchFitSaga` listens for `classfierSlice.actions.fit.type`, which is the a
 ```
 
 **src/components/FitClassifierDialog/FitClassifierDialog/FitClassifierDialog.tsx**
+
 In the UI, the `FitClassifierDialogAppBar` takes the asynchronous `onFit` function as a prop. This function is responsible for dispatching the `"classifier/fit"` action.
 
 ```src/components/FitClassifierDialog/FitClassifierDialog/FitClassifierDialog.tsx
@@ -427,6 +436,7 @@ In the UI, the `FitClassifierDialogAppBar` takes the asynchronous `onFit` functi
 ```
 
 **src/components/FitClassifierDialog/FitClassifierDialogAppBar/FitClassifierDialogAppBar.tsx**
+
 The `IconButton` component is given the `onFit` function as a prop. When the button is clicked in the UI the function is called and the action is dispatched. The action is received by the reducer, as in the normal redux flow, and by `watchFitSaga` registered in the Saga middleware.
 
 ```src/components/FitClassifierDialog/FitClassifierDialogAppBar/FitClassifierDialogAppBar.tsx
