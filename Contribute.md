@@ -257,7 +257,7 @@ Although the `createSlice` functionality of redux toolkit neatly places all redu
 
 **src/index.tsx**
 
-The main `index.tsx` file wraps the `Application` with a `Provider` from `react-redux`, passing in `productionStore`
+The main `index.tsx` file wraps the `Application` with a `Provider` from `react-redux`, passing in `productionStore`.
 
 ```src/index.tsx
   ReactDOM.render(
