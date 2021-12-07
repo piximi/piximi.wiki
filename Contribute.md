@@ -254,7 +254,8 @@ Pixmi makes heavy use of [MUI](https://mui.com) for styling.
 Although the `createSlice` functionality of redux toolkit neatly places all reducers in one easy to see place, there are additional side effects of action dispatches. This is due to the use of the saga middleware. `src/store/sagas/rootSaga.ts` combines various listeners which watch for actions, all of which are currently related to the classifier model. On certain action dispatches, these watchers are notified and in turn call appropriate functions in order to perform some work. The benefit of this is that the work is done asynchronously. Therefore, concurrent to the normal redux flow where the reducer responsible for the action is triggered, some additional work is concurrently performed by the saga middleware.
 
 ### Saga Example - fit
-```src/index.tsx
+
+**src/index.tsx**```src/index.tsx
   ReactDOM.render(
   <Provider store={productionStore}>
     ...
@@ -263,6 +264,7 @@ Although the `createSlice` functionality of redux toolkit neatly places all redu
 );
 ```
 
+**src/store/stores/productionStore.ts**
 ```src/store/stores/productionStore.ts
   export const saga = createSagaMiddleware();
 
@@ -281,6 +283,7 @@ Although the `createSlice` functionality of redux toolkit neatly places all redu
   saga.run(rootSaga);
 ```
 
+**src/store/reducer/reducer.ts**
 ```src/store/reducer/reducer.ts
   const reducers = {
     classifier: classifierSlice.reducer,
@@ -293,6 +296,7 @@ Although the `createSlice` functionality of redux toolkit neatly places all redu
   export const reducer = combineReducers(reducers);
 ```
 
+**src/store/slices/classifierSlice.ts**
 ```src/store/slices/classifierSlice.ts
   export const classifierSlice = createSlice({
     name: "classifier",
@@ -312,6 +316,7 @@ Although the `createSlice` functionality of redux toolkit neatly places all redu
 }
 ```
 
+**src/store/sagas/rootSaga.ts**
 ```src/store/sagas/rootSaga.ts
   export function* rootSaga() {
     const effects = [
@@ -324,12 +329,14 @@ Although the `createSlice` functionality of redux toolkit neatly places all redu
   }
 ```
 
+**src/store/sagas/classifier/watchFitSaga.ts**
 ```src/store/sagas/classifier/watchFitSaga.ts
   export function* watchFitSaga(): any {
     yield takeEvery(classifierSlice.actions.fit.type, fitSaga);
   }
 ```
 
+**src/store/sagas/classifier/fitSaga.ts**
 ```src/store/sagas/classifier/fitSaga.ts
   export function* fitSaga(action: any): any {
     ...
@@ -337,6 +344,7 @@ Although the `createSlice` functionality of redux toolkit neatly places all redu
     yield put(classifierSlice.actions.updateFitted({fitted, status}));
 ```
 
+**src/store/coroutines/classifier/fit.ts**
 ```src/store/coroutines/classifier/fit.ts
   export const fit = async (
     compiled: LayersModel,
@@ -358,6 +366,7 @@ Although the `createSlice` functionality of redux toolkit neatly places all redu
   }
 ```
 
+**src/components/ClassifierList/ClassifierList.tsx**
 ```src/components/ClassifierList/ClassifierList.tsx
   export const ClassifierList = () => {
     return (
@@ -375,6 +384,7 @@ Although the `createSlice` functionality of redux toolkit neatly places all redu
   }
 ```
 
+**src/comonents/ClassifierListItem/ClassifierListItem.tsx**
 ```src/comonents/ClassifierListItem/ClassifierListItem.tsx
   export const FitClassifierListItem = () => {
     const { onClose, onOpen, open } = useDialog();
@@ -397,6 +407,7 @@ Although the `createSlice` functionality of redux toolkit neatly places all redu
   };
 ```
 
+**src/components/FitClassifierDialog/FitClassifierDialog/FitClassifierDialog.tsx**
 ```src/components/FitClassifierDialog/FitClassifierDialog/FitClassifierDialog.tsx
   export const FitClassifierDialog = (props: FitClassifierDialogProps) => {
     const onFit = async () => {
@@ -435,6 +446,7 @@ Although the `createSlice` functionality of redux toolkit neatly places all redu
   };
 ```
 
+**src/components/FitClassifierDialog/FitClassifierDialogAppBar/FitClassifierDialogAppBar.tsx**
 ```src/components/FitClassifierDialog/FitClassifierDialogAppBar/FitClassifierDialogAppBar.tsx
   export const FitClassifierDialogAppBar = (props: any) => {
     ...
@@ -468,5 +480,7 @@ Although the `createSlice` functionality of redux toolkit neatly places all redu
     );
   };
 ```
+
+
 
 
