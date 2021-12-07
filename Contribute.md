@@ -2,7 +2,7 @@
 
 Last updated: `12/1/2021`
 
-Below is a list of packages used by Piximi along with their general use. Where necessary, the motivation behind including a given package has been elaborated (**TODO**), and its integration within Piximi described (**TODO**).
+Below is a list of packages used by Piximi along with their general use. Where necessary, the motivation behind including a given package has been elaborated, and its integration within Piximi described.
 
 ## Primary Packages
 
@@ -39,7 +39,7 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - A [React hook](https://reactjs.org/docs/hooks-intro.html) for using keyboard shortcuts in components.
     - Hook version of [hotkeys](https://github.com/jaywcjlove/hotkeys) package.
     - Piximi: used for keyboard shortcuts within the annotator for common tasks.
-    - **TODO**: integrate app-wide (e.g. keyboard shortcut for classifying images with numpad).
+    - **TODO**: integrate app-wide (e.g. keyboard shortcut for classifying images with the numpad).
 - [react-i18next](https://www.npmjs.com/package/react-i18next)
     - React integration with i18next.
     - Piximi: not currently used to any meaningful degree.
@@ -63,9 +63,6 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - Custom React Hook for sound effects.
     - Piximi: Used in the annotator for sound effects. Loads mp3s and plays them when creating/deleting annotations.
     - **TODO**: Implement app-wide (e.g. training complete).
-- [victory](https://formidable.com/open-source/victory/)
-    - React.js components for modular charting and data visualization.
-    - **TODO**: REMOVE, not used.
 - [@reduxjs/toolkit](https://redux-toolkit.js.org/)
     - The official, opinionated, batteries-included toolset for efficient Redux development.
     - Wrapper around [Redux](https://redux.js.org/), which offers an opinionated, batteries-included toolset and API.
@@ -83,9 +80,6 @@ In general, the packages which play the largest roles are Typescript, React, Red
 - [redux-saga](https://redux-saga.js.org/)
     - Redux middleware which acts as a side effect manager, for asynchronous actions and more.
     - Piximi: Used by the classifier. See [Sagas](https://github.com/piximi/prototype/wiki/Code-Structure#sagas).
-- [redux-undo](https://www.npmjs.com/package/redux-undo)
-    - Higher-order reducer enabling undo/redo functionality for redux state containers.
-    - **TODO**: Not used.
 
 ## Typescript
 - [typescript](https://www.typescriptlang.org/) 
@@ -121,10 +115,6 @@ In general, the packages which play the largest roles are Typescript, React, Red
 - [@types/lodash](https://www.npmjs.com/package/@types/lodash)
     - Typescript type definitions for [Lo-Dash](https://lodash.com/).
     - For use with the `lodash` package.
-- [@types/underscore](https://www.npmjs.com/package/@types/underscore)
-    - Typescript type definitions for [Underscore](https://underscorejs.org/).
-    - For use with the `underscore` package.
-    - **TODO**: REMOVE, replace usage with lodash.
 - [@types/uuid](https://www.npmjs.com/package/@types/uuid)
     - Typescript type definitions for the [uuid](https://github.com/uuidjs/uuid) package.
 
@@ -206,9 +196,6 @@ Pixmi makes heavy use of [MUI](https://mui.com) for styling.
     - Provides Google [Material icons](https://fonts.google.com/icons) packaged as a set of MUI [SvgIcon](https://mui.com/api/svg-icon/) components.
     - Has peer dependency of `@mui/material`.
     - Pixmi: Used throughout application for various icons.
-- [@mdi/react](https://www.npmjs.com/package/@mdi/react)
-    - React distribution for [Material Design Icons](https://materialdesignicons.com/), allowing them to be used as components.
-    - **TODO**: REMOVE, not used.
 
 ## Canvas
 - [konva](https://konvajs.org/)
@@ -216,17 +203,11 @@ Pixmi makes heavy use of [MUI](https://mui.com) for styling.
     - Used alongside `react-konva`.
     - **TODO**: Evaluate `draggable: true` against React DND.
     - Pixmi: Used heavily by the annotator for various type definitions needed for the use of `react-konva`.
-- (dev) [canvas](https://www.npmjs.com/package/canvas)
-    - A [Cairo](https://www.cairographics.org/)-backed Canvas implementation for Node.js.
-    - **TODO**: REMOVE, not used.
 
 ## Utilities
 - [lodash](https://lodash.com/)
     - A utility library.
     - Piximi: Used throughout application, particularly in the annotator.
-- [underscore](https://underscorejs.org/)
-    - Functional programming helper library.
-    - **TODO**: REMOVE, and replace usage with lodash (since it is a superset of underscore).
 - [numeral](http://numeraljs.com/)
     - Format and manipulate numbers.
     - Piximi: Used for some minor string formatting.
@@ -236,12 +217,6 @@ Pixmi makes heavy use of [MUI](https://mui.com) for styling.
 - [i18next](https://www.i18next.com/)
     - Internationalization-framework.
     - **TODO**: REMOVE, or work to integrate it.
-- [clsx](https://www.npmjs.com/package/clsx)
-    - Utility for constructing `className` strings, conditionally.
-    - **TODO**: REMOVE, not used.
-- [resize-observer-polyfill](https://www.npmjs.com/package/resize-observer-polyfill)
-    - A polyfill for the [Resize Observer API](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver).
-    - **TODO**: REMOVE, not used and made redundant by `@react-hook/resize-observer`
 
 ### File Utilities
 - [file-saver](https://www.npmjs.com/package/file-saver)
@@ -258,10 +233,6 @@ Pixmi makes heavy use of [MUI](https://mui.com) for styling.
     - Piximi: Used by the annotator for the bulk of its image processing.
 
 ### Algorithm Utilities
-- [marchingsquares](https://www.npmjs.com/package/marchingsquares)
-    - A JavaScript implementation of the [Marching Squares](https://en.wikipedia.org/wiki/Marching_squares) algorithm featuring IsoLines and IsoBand computation.
-    - Piximi: Used by the annotator to generate isolines for image contours.
-    - **TODO**: REMOVE, no longer used.
 - [ngraph](https://github.com/anvaka/ngraph)
     - Set of graph related algorithms.
     - [ngraph.graph](https://www.npmjs.com/package/ngraph.graph)
@@ -275,9 +246,6 @@ Pixmi makes heavy use of [MUI](https://mui.com) for styling.
     - Pixmi: Used in the annotator.
 
 ## Misc
-- [three](https://threejs.org/)
-    - General purpose 3D library.
-    - **TODO**: REMOVE, not used.
 - [web-vitals](https://github.com/GoogleChrome/web-vitals)
     - The web-vitals library is a tiny (~1K), modular library for measuring all the [Web Vitals](https://web.dev/vitals/) metrics on real users, in a way that accurately matches how they're measured by Chrome and reported to other Google tools.
 
