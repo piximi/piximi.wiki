@@ -96,8 +96,6 @@ In general, the packages which play the largest roles are Typescript, React, Red
 - [@types/numeral](https://www.npmjs.com/package/@types/numeral)
     - Typescript type definitions for [Numeral.js](http://numeraljs.com/)
     - For use with `numeral` package.
-- [@types/react-color](https://www.npmjs.com/package/@types/react-color)
-    - Typescript type definitions for the [react-color](https://github.com/casesandberg/react-color/) package.
 - [@types/react-dom](https://www.npmjs.com/package/@types/react-dom)
     - Typescript type definitions for [React](https://reactjs.org/).
     - For use with the `react-dom` package.
