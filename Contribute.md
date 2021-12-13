@@ -131,7 +131,7 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - It provides the same API as TensorFlow.js.
 
 ## Testing
-The state of testing within Piximi is not currently built out. The short-term plan is to begin implementing unit tests ; while the longer term plan is to move to continuous integration and test-driven development.
+Testing in Piximi currently has low code coverage. The short-term plan is to begin implementing unit tests on components; while the longer term plan is to move to continuous integration and test-driven development.
 
 - [@testing-library/dom](https://www.npmjs.com/package/@testing-library/dom)
     - Companion library for [Testing-Library](https://testing-library.com/).
