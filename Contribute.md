@@ -21,6 +21,10 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - Piximi: Used throughout the app.
 - [react-scripts](https://www.npmjs.com/package/react-scripts)
     - Includes scripts and configuration used by [Create React App](https://github.com/facebook/create-react-app).
+- [react-router-dom](https://reactrouter.com/)
+    - Client-side routing for React.
+    - Annotator is a separate route from the main view in Piximi.
+    - Classifier and Segmenter will be nested routes within the main view of Piximi.
 - [@react-hook/resize-observer](https://www.npmjs.com/package/@react-hook/resize-observer)
     - A [React hook](https://reactjs.org/docs/hooks-intro.html) that fires a callback whenever `ResizeObserver` detects a change to its size.
 - [react-async-hook](https://www.npmjs.com/package/react-async-hook)
