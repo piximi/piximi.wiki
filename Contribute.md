@@ -181,11 +181,13 @@ Pixmi makes heavy use of [MUI](https://mui.com) for styling.
     - Needed because it's a peer dependency of `@mui/material`.
 - [@emotion/styled](https://www.npmjs.com/package/@emotion/styled)
     - Emotion's [Styled](https://emotion.sh/docs/styled) API for `@emotion/react`.
-    - Needed because it's a peer dependency of `@mui/material`.
+    - Emotion is the default styling solution for MUI.
+    - Well be used in favor of `@mui/styles` (below) by Piximi for defining the styles (CSS) for most components.
 - [@mui/styles](https://mui.com/styles/basics/)
     - Legacy styling solution for MUI.
     - Not compatible with React.StrictMode or React 18.
     - Piximi: Although it is considered Legacy by MUI, Piximi currently makes heavy use of `@mui/styles` for defining the styles (CSS) that the themes from `@mui/material` rely on.
+    - Will be replaced with MUI's `styled`, which makes use of `@emotion/styled` (above).
 - [@mui/lab](https://mui.com/components/about-the-lab/)
     - Laboratory for new MUI components, not yet ready to move to MUI core.
     - Pixmi: Used for various segmenter related components, non of which are yet integrated into the application.
