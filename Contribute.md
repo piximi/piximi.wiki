@@ -124,15 +124,11 @@ In general, the packages which play the largest roles are Typescript, React, Red
 - [@tensorflow/tfjs](https://www.tensorflow.org/js)
     - [TensorFlow](https://www.tensorflow.org/) for the browser.
     - WebGL Hardware-accelerated JavaScript library for training and deploying machine learning models.
-    - The [tfjs repository](https://github.com/tensorflow/tfjs) contains the logic and scripts combining several packages, including `@tensorflow/tfjs-vis` and `@tensorflow/tfjs-node`.
+    - The [tfjs monorepo](https://github.com/tensorflow/tfjs) contains the logic and scripts combining several packages, including `@tensorflow/tfjs` and `@tensorflow/tfjs-vis`.
     - Piximi: Used by the classifier and segmenter to train models, and perform inference.
 - [@tensorflow/tfjs-vis](https://github.com/tensorflow/tfjs/tree/master/tfjs-vis)
     - Library for in browser visualization intended for use with Tensorflow.js.
     - Piximi: Used by the classifier and segmenter to visualize model performance in training.
-- (dev) [@tensorflow/tfjs-node](https://github.com/tensorflow/tfjs/tree/master/tfjs-node)
-    - Native TensorFlow execution in backend JavaScript applications under the Node.js runtime.
-    - Accelerated by the TensorFlow C binary under the hood.
-    - It provides the same API as TensorFlow.js.
 
 ## Testing
 Testing in Piximi currently has low code coverage. The short-term plan is to begin implementing unit tests on components; while the longer term plan is to move to continuous integration and test-driven development.
