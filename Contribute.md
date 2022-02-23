@@ -474,3 +474,20 @@ The `IconButton` component is given the `onFit` function as a prop. When the but
     );
   };
 ```
+
+## HotKeys
+Keyboard shortcuts are implemented using the [react-hotkeys-hook](https://github.com/JohannesKlauss/react-hotkeys-hook) library. The following code registers `shift+c` as a keyboard shortcut to select the `ColorAnnotation` tool in the Annotator:
+```
+import { useHotkeys } from "react-hotkeys-hook";
+
+useHotkeys("shift+c", () => {
+    dispatch(setOperation({ operation: ToolType.ColorAnnotation }));
+  });
+```
+### Dialogs
+User should be able to cancel dialogs by pressing `esc` and confirm their input by pressing `enter`. By setting the `onClose` prop in a dialog component `<Dialog onClose={onClose} open={open}>` pressing `esc` automatically closes the dialog. Similarly to the example above we can confirm user input in a dialog by defining a `enter` shortcut for dialogs:
+```
+useHotkeys("enter", () => {onCreate()}, { enabled: open },[onCreate]);
+```
+### Hotkey scopes
+All keyboard shortcuts are registered globally. By linking the `enable` property of the hotkey to the `open` state of the dialog we can ensure that that hotkey is only fired if the corresponding dialog is open. For the same reason we should not define hotkeys for nested dialogs. To prevent unwanted behavior (e.g. overloading of shortcuts) we need to make sure hotkeys are only enabled for the component that is currently focused. 
