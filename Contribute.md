@@ -480,12 +480,10 @@ The `IconButton` component is given the `onFit` function as a prop. When the but
 ### Piximi Help dialogs
 
 Basic instructions on how to use Piximi (i.e. labeling and annotating images) are described in the help dialogs in the Classifier and Annotator. Follow this short description on how to edit the Help content:<br>
-Clone the Piximi repository and run `git checkout -b documentation origin/master`. <br>
-If you already contributed to the documentation once and still have the Piximi repository on your machine just run `git checkout documentation` followed by `git pull origin master`.
-To edit or add documentations for the Help dialogs edit the following files:<br>
-`src/components/common/Help/HelpContent/AnnotatorHelpContent.json` and `src/components/common/Help/HelpContent/ClassifierHelpContent.json`.  
-The `.json` files contain a list of topics (e.g. "Open images") that are further divided into subtopics (e.g. "Deleting images").  
-Each subtopic has a property "subtitle" and a list of "descriptions". These descriptions in the Help dialogs should be short and precise.<br>
+Clone the Piximi repository and create a new branch by running `git checkout -b <someBranchName> origin/master`. If you already have a local copy of the repository on your machine run `git fetch --all` to update your local copy before creating a new branch.<br><br>
+The content of the HelpDialogs can be found in `src/components/common/Help/HelpContent/AnnotatorHelpContent.json` and `src/components/common/Help/HelpContent/ClassifierHelpContent.json`.<br>
+The `.json` files contain a list of topics (e.g. "Open images") that are further divided into subtopics (e.g. "Deleting images"). 
+Each subtopic has a property "subtitle" and a list of "descriptions". The descriptions in the Help dialogs should be short and precise. To add a new topic or subtopic, simply add a new object to the corresponding list. Apart from these `.json` files no other files need to be changed for editing the HelpDialog content.<br><br>
 Push your changes to the documentation by executing the following commands:<br>
 `git commit -a -m "<some descriptions of what you changed>"`<br>
 `git push origin HEAD`<br>
