@@ -129,6 +129,10 @@ In general, the packages which play the largest roles are Typescript, React, Red
 - [@tensorflow/tfjs-vis](https://github.com/tensorflow/tfjs/tree/master/tfjs-vis)
     - Library for in browser visualization intended for use with Tensorflow.js.
     - Piximi: Used by the classifier and segmenter to visualize model performance in training.
+- (dev) [@tesnorflow/tfjs-node](https://www.npmjs.com/package/@tensorflow/tfjs-node)
+    - CPU TensorFlow.Js for node.js
+    - Use in testing only.
+
 
 ## Testing
 Testing in Piximi currently has low code coverage. The short-term plan is to begin implementing unit tests on components; while the longer term plan is to move to continuous integration and test-driven development.
