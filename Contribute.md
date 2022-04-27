@@ -21,14 +21,15 @@ The subject line should also start with a capital letter (after the tag), and sh
 Good:
 * `[add] Add cropping to the preprocessing pipeline`
 * `[opt] Speed up interleaving of channels`
+
 Bad:
-`cropping was added to the image preprocess pipeline. also clean up a few lines of cruft`
+* `cropping was added to the image preprocess pipeline. also clean up a few lines of cruft`
   * not tagged
   * not capitalized
   * several sentences
   * indicative mood
   * more than 50 chars
-`More fixes for broken stuff`
+* `More fixes for broken stuff`
   * vague
   * indicative mood
 
