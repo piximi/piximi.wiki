@@ -40,8 +40,8 @@ Separate subject and body with a blank line.
 The content of the body should be a description of the motivation behind the change, and what is achieved by it, not how the changes were made. Explain the problem being solved. The code explains the how.
 
 If relevant tag related issues, or resolved issues. For example:
-* Resolves: #xx
-* See also: #yy, #zz
+* Resolves: #321
+* See also: #456, #457
 
 # Packages
 
