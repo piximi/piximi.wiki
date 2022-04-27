@@ -1,3 +1,47 @@
+# Version Control
+
+## Pull requests
+
+All code changes should be done in a separate branch and submitted as a pull request, before they are incorporated into the `main` production branch.
+
+## Commit Messages
+
+![xkcd_commit](https://imgs.xkcd.com/comics/git_commit.png)
+
+The top line (subject) should be prefixed with a `[<tag>]`, where the tag can be one of:
+* `fix` (bug fix)
+* `add` (files/code)
+* `del` (delete/remove files/code)
+* `opt` (refactor/optimize code)
+* `clean` (clean up, e.g removing unused imports)
+* `merge`
+
+The subject line should also start with a capital letter (after the tag), and should be short (50 chars or less). Do not end the subject line with a period. Use an imperative mood in the subject, i.e. written as though issuing a command or instruction. This is opposed to indicative mood, i.e. written as though reporting facts.
+
+Good:
+* `[add] Add cropping to the preprocessing pipeline`
+* `[opt] Speed up interleaving of channels`
+Bad:
+`cropping was added to the image preprocess pipeline. also clean up a few lines of cruft`
+  * not tagged
+  * not capitalized
+  * several sentences
+  * indicative mood
+  * more than 50 chars
+`More fixes for broken stuff`
+  * vague
+  * indicative mood
+
+A rule of thumb for getting the mood right, excluding the tag and the capitalization, the subject line should be able to complete the following sentence: "If applied, this commit will __your subject line here__"
+
+Separate subject and body with a blank line.
+
+The content of the body should be a description of the motivation behind the change, and what is achieved by it, not how the changes were made. Explain the problem being solved. The code explains the how.
+
+If relevant tag related issues, or resolved issues. For example:
+* Resolves: #xx
+* See also: #yy, #zz
+
 # Packages
 
 Last updated: `12/1/2021`
