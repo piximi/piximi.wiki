@@ -12,11 +12,12 @@ The top line (subject) should be prefixed with a `[<tag>]`, where the tag can be
 * `fix` (bug fix)
 * `add` (files/code)
 * `del` (delete/remove files/code)
+* `mod` (modify variable/function/file/directory/etc names)
 * `opt` (refactor/optimize code)
 * `clean` (clean up, e.g removing unused imports)
 * `merge` or `rebase`
 
-The subject line should also start with a capital letter (after the tag), and should be short (50 chars or less). Do not end the subject line with a period. Use an imperative mood in the subject, i.e. written as though issuing a command or instruction. This is opposed to indicative mood, i.e. written as though reporting facts.
+The subject line (after the tag) should also start with a capital letter, and should be short (50 chars or less). Do not end the subject line with a period. Use an imperative mood in the subject, i.e. written as though issuing a command or instruction. This is opposed to indicative mood, i.e. written as though reporting facts.
 
 Good:
 * `[add] Add cropping to the preprocessing pipeline`
