@@ -8,20 +8,20 @@ All code changes should be done in a separate branch and submitted as a pull req
 
 ![xkcd_commit](https://imgs.xkcd.com/comics/git_commit.png)
 
-The top line (subject) should be prefixed with a `[<tag>]`, where the tag can be one of:
+The top line (subject) should be prefixed with a `[<tag1>, <tag2>, ...]`, where a tag can be one of:
 * `fix` (bug fix)
-* `add` (files/code)
+* `add` (add files/code)
 * `del` (delete/remove files/code)
 * `mod` (modify variable/function/file/directory/etc names)
 * `opt` (refactor/optimize code)
 * `clean` (clean up, e.g removing unused imports)
 * `merge` or `rebase`
 
-The subject line (after the tag) should also start with a capital letter, and should be short (50 chars or less). Do not end the subject line with a period. Use an imperative mood in the subject, i.e. written as though issuing a command or instruction. This is opposed to indicative mood, i.e. written as though reporting facts.
+The subject line (after the tags) should also start with a capital letter, and should be short (50 chars or less). Do not end the subject line with a period. Use an imperative mood in the subject, i.e. written as though issuing a command or instruction. This is opposed to indicative mood, i.e. written as though reporting facts.
 
 Good:
 * `[add] Add cropping to the preprocessing pipeline`
-* `[opt] Speed up interleaving of channels`
+* `[opt, clean] Speed up interleaving of channels`
 
 Bad:
 * `cropping was added to the image preprocess pipeline. also clean up a few lines of cruft`
