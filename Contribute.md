@@ -30,9 +30,10 @@ Bad:
   * several sentences
   * indicative mood
   * more than 50 chars
-* `More fixes for broken stuff`
+* `[FIX] More fixes for broken stuff`
   * vague
   * indicative mood
+  * tags should be lowercase
 
 A rule of thumb for getting the mood right, excluding the tag and the capitalization, the subject line should be able to complete the following sentence: "If applied, this commit will __your subject line here__"
 
