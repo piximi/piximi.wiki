@@ -301,7 +301,56 @@ Pixmi makes heavy use of [MUI](https://mui.com) for styling.
     - The web-vitals library is a tiny (~1K), modular library for measuring all the [Web Vitals](https://web.dev/vitals/) metrics on real users, in a way that accurately matches how they're measured by Chrome and reported to other Google tools.
 
 # Code Structure
+## Import Order
+When working within a file or creating a new file, the order of imports should be consistent. 
+* The use of named imports should be prioritized when possible. 
+* When importing components from the same component subdirectory (i.e. `src/components/annotator`) use absolute imports.  Otherwise use relative imports.
 
+The order of imports should move from external to internal in the following manner...
+
+1) Built-in
+```javascript
+import fs from "fs";
+```
+2) External (grouped by module beginning with "react" and then "react-redux" and ending with @mui -- use named imports when possible)
+```javascript
+import React from "react";
+import {} from "react-redux";
+...
+import {} from "@mui/material";
+import {} from "@mui/material-icon";
+```
+3) Internal hooks
+```javascript
+import {} from "hooks";
+```
+4) Internal components (ordered from least to most related)
+```javascript
+import {} from "components/common";
+import {} from "../Parent"
+import {} from "./Sibling"
+import {} from "./"
+```
+5) Redux Store (no particular order)
+```javascript
+import {} from "store/classifier";
+import {} from "store/segmenter";
+...
+```
+6) Types
+```javascript
+import {} from "types";
+```
+7) Utils
+```javascript
+import {} from "utils/"
+```
+8) Etc.
+```javascript
+import {} from "data";
+import {} from "colorPalette";
+etc...
+```
 ## Sagas
 
 Although the `createSlice` functionality of redux toolkit neatly places all reducers in one easy to see place, there are additional side effects of action dispatches. This is due to the use of the saga middleware. `src/store/sagas/rootSaga.ts` combines various listeners which watch for actions, all of which are currently related to the classifier model. On certain action dispatches, these watchers are notified and in turn call appropriate functions in order to perform some work. The benefit of this is that the work is done asynchronously. Therefore, concurrent to the normal redux flow where the reducer responsible for the action is triggered, some additional work is concurrently performed by the saga middleware.
@@ -361,11 +410,11 @@ The reducer passed in to `productionStore` is a combination of reducers from var
   export const reducer = combineReducers(reducers);
 ```
 
-**src/store/slices/classifierSlice.ts**
+**src/store/classifier/classifierSlice.ts**
 
 Redux toolkit is used to create the `classifierSlice`, which has a set of `reducers`, including `fit`. Again, this is the typical redux flow. When an action is dispatched with type `"classfier/fit"`, the `fit` reducer receives it and the current state. Here it seems as though the state is modified directly, which is not allowed by redux since state should be immutable, but redux toolkit is using Immer in the background, so the state is not *actually* mutated. Instead the new state is returned.
 
-```src/store/slices/classifierSlice.ts
+```src/store/classifier/classifierSlice.ts
   export const classifierSlice = createSlice({
     name: "classifier",
     initialState: initialState,
@@ -400,32 +449,32 @@ The `fit` reducer in `classifierSlice` is not the only part of the code interest
   }
 ```
 
-**src/store/sagas/classifier/watchFitSaga.ts**
+**src/store/classifier/sagas/watchFitSaga.ts**
 
 The `watchFitSaga` listens for `classfierSlice.actions.fit.type`, which is the action of type `"classfier/fit"`. When this action is dispatched `fitSaga` is called.
 
-```src/store/sagas/classifier/watchFitSaga.ts
+```src/store/classifier/sagas/watchFitSaga.ts
   export function* watchFitSaga(): any {
     yield takeEvery(classifierSlice.actions.fit.type, fitSaga);
   }
 ```
 
-**src/store/sagas/classifier/fitSaga.ts**
+**src/store/classifier/sagas/fitSaga.ts**
 
 `fitSaga` performs work related to fitting the classifier. As part of the work it calls `fit`.
 
-```src/store/sagas/classifier/fitSaga.ts
+```src/store/classifier/sagas/fitSaga.ts
   export function* fitSaga(action: any): any {
     ...
     const { fitted, status } = yield fit(compiled, data, options, onEpochEnd);
     yield put(classifierSlice.actions.updateFitted({fitted, status}));
 ```
 
-**src/store/coroutines/classifier/fit.ts**
+**src/store/classifier/coroutines/fit.ts**
 
-`fit` is defined in `src/store/coroutines`. Notice that it is an `async` function that returns a `Promise`. This is the benefit of using Saga. While `classifierSlice.reducers.fit` does its work synchronously, the `fitSaga` is run asynchronously. This means that we can keep interacting with the UI while the model is fitting in the background.
+`fit` is defined in `src/store/classifier/coroutines`. Notice that it is an `async` function that returns a `Promise`. This is the benefit of using Saga. While `classifierSlice.reducers.fit` does its work synchronously, the `fitSaga` is run asynchronously. This means that we can keep interacting with the UI while the model is fitting in the background.
 
-```src/store/coroutines/classifier/fit.ts
+```src/store/classifier/coroutines/fit.ts
   export const fit = async (
     compiled: LayersModel,
     data: {
@@ -446,11 +495,11 @@ The `watchFitSaga` listens for `classfierSlice.actions.fit.type`, which is the a
   }
 ```
 
-**src/components/FitClassifierDialog/FitClassifierDialog/FitClassifierDialog.tsx**
+**src/components/classifier/FitClassifierDialog/FitClassifierDialog.tsx**
 
 In the UI, the `FitClassifierDialogAppBar` takes the asynchronous `onFit` function as a prop. This function is responsible for dispatching the `"classifier/fit"` action.
 
-```src/components/FitClassifierDialog/FitClassifierDialog/FitClassifierDialog.tsx
+```src/components/classifier/FitClassifierDialog/FitClassifierDialog.tsx
   export const FitClassifierDialog = (props: FitClassifierDialogProps) => {
     const onFit = async () => {
       ...
@@ -488,11 +537,11 @@ In the UI, the `FitClassifierDialogAppBar` takes the asynchronous `onFit` functi
   };
 ```
 
-**src/components/FitClassifierDialog/FitClassifierDialogAppBar/FitClassifierDialogAppBar.tsx**
+**src/components/classifier/FitClassifierDialogAppBar/FitClassifierDialogAppBar.tsx**
 
 The `IconButton` component is given the `onFit` function as a prop. When the button is clicked in the UI the function is called and the action is dispatched. The action is received by the reducer, as in the normal redux flow, and by `watchFitSaga` registered in the Saga middleware.
 
-```src/components/FitClassifierDialog/FitClassifierDialogAppBar/FitClassifierDialogAppBar.tsx
+```src/components/classifier/FitClassifierDialogAppBar/FitClassifierDialogAppBar.tsx
   export const FitClassifierDialogAppBar = (props: any) => {
     ...
 
