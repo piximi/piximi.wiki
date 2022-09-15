@@ -15,6 +15,8 @@ The top line (subject) should be prefixed with a `[<tag1>, <tag2>, ...]`, where 
 * `mod` (modify variable/function/file/directory/etc names)
 * `opt` (refactor/optimize code)
 * `clean` (clean up, e.g removing unused imports)
+* `install` install new npm package(s)
+* `remove` remove npm package(s)
 * `merge` or `rebase`
 
 The subject line (after the tags) should also start with a capital letter, and should be short (50 chars or less). Do not end the subject line with a period. Use an imperative mood in the subject, i.e. written as though issuing a command or instruction. This is opposed to indicative mood, i.e. written as though reporting facts.
