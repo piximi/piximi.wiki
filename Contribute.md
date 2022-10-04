@@ -88,11 +88,6 @@ In general, the packages which play the largest roles are Typescript, React, Red
         - Enables `react-dnd` to access the [HTML 5 Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API).
     - Piximi: used for dragging and dropping files into and within the annotator.
     - **TODO**: integrate app-wide (e.g. dragging and dropping images into and within within the image grid).
-- [react-hotkeys-hook](https://react-hotkeys-hook.vercel.app/)
-    - A [React hook](https://reactjs.org/docs/hooks-intro.html) for using keyboard shortcuts in components.
-    - Hook version of [hotkeys](https://github.com/jaywcjlove/hotkeys) package.
-    - Piximi: used for keyboard shortcuts within the annotator for common tasks.
-    - **TODO**: integrate app-wide (e.g. keyboard shortcut for classifying images with the numpad).
 - [react-i18next](https://www.npmjs.com/package/react-i18next)
     - React integration with i18next.
     - Piximi: not currently used to any meaningful degree.
@@ -592,18 +587,104 @@ Push your changes to the documentation by executing the following commands:<br>
 Go to the Piximi GitHub page and create a pull request for your changes.
 
 ## HotKeys
-Keyboard shortcuts are implemented using the [react-hotkeys-hook](https://github.com/JohannesKlauss/react-hotkeys-hook) library. The following code registers `shift+c` as a keyboard shortcut to select the `ColorAnnotation` tool in the Annotator:
+Keyboard shortcuts are implemented using the a custom hotkey hook library. Each hotkey needs to be registered with a "hotkeyView" which lives in a stack in the applicationSlice. Each view type is stored in the `HotkeyView` Enum in the `Settings.ts` type file. The following code creates a hotkeyView and registers `shift+c` as a keyboard shortcut to select the `ColorAnnotation` tool in the Annotator:
+
 ```
-import { useHotkeys } from "react-hotkeys-hook";
+//Settings.ts
+
+export enum HotkeyView {
+  Annotator
+}
+
+...
+```
+```
+//AnnotatorView.ts
+
+import { useHotkeys } from "hooks";
+import { HotkeyView } from "types";
+
+import { registerHotkeyView, unregisterHotkeyView } from "store/application";
+
+... 
 
 useHotkeys("shift+c", () => {
     dispatch(setOperation({ operation: ToolType.ColorAnnotation }));
-  });
+  },
+  HotkeyView.Annotator
+);
+
+useEffect(() => {
+  dispatch(registerHotkeyView({ hotkeyView: HotkeyView.Annotator }));
+  return () => {
+    dispatch(unregisterHotkeyView({}));
+  };
+}, [dispatch]);
+
+...
+
 ```
+
+The code in the `useEffect` pushes the view onto the hotKeyStack on component mount, and pops it on unmount.
+
 ### Dialogs
-User should be able to cancel dialogs by pressing `esc` and confirm their input by pressing `enter`. By setting the `onClose` prop in a dialog component `<Dialog onClose={onClose} open={open}>` pressing `esc` automatically closes the dialog. Similarly to the example above we can confirm user input in a dialog by defining a `enter` shortcut for dialogs:
+User should be able to cancel dialogs by pressing `esc` and confirm their input by pressing `enter`. By setting the `onClose` prop in a dialog component `<Dialog onClose={onClose} open={open}>` pressing `esc` automatically closes the dialog. Setting hotkeys on dialogs is different from ordinary components, since dialogs are aways mounted. To use a dialog with hotkeys you must use `useDialogHotkey()` and pass in the HotkeyView, instead of using the `useDialog()` hook. The following code creates a hotkey dialog and registers `enter` as a keyboard shortcut for the `CreateCategoryDialog`:
+
 ```
-useHotkeys("enter", () => {onCreate()}, { enabled: open },[onCreate]);
+//CreateCategoryItem.tsx
+
+import {useDialogHotkey} from "hooks";
+import { HotkeyView } from "types";
+
+...
+
+export const CreateCategoryItem = (props: CreateCategoryItemProps) => {
+  
+  ...
+
+  const { onClose, onOpen, open } = useDialogHotkey(
+    HotkeyView.CreateCategoryDialog
+  );
+
+  return (
+    <>
+     ...
+
+      <CreateCategoryDialog
+        categoryType={categoryType}
+        onClose={onClose}
+        open={open}
+      />
+    </>
+  );
+};
 ```
-### Hotkey scopes
-All keyboard shortcuts are registered globally. By linking the `enable` property of the hotkey to the `open` state of the dialog we can ensure that that hotkey is only fired if the corresponding dialog is open. For the same reason we should not define hotkeys for nested dialogs. To prevent unwanted behavior (e.g. overloading of shortcuts) we need to make sure hotkeys are only enabled for the component that is currently focused. 
+```
+//CreateCategoryDialog.tsx
+
+import {useHotkeys} from "hooks";
+import { HotkeyView } from "types";
+
+...
+
+export const CreateCategoryDialog = ({
+  categoryType,
+  onClose,
+  open,
+}: CreateCategoryDialogProps) => {
+
+  useHotkeys(
+    "enter",
+    () => {
+      onCreate();
+    },
+    HotkeyView.CreateCategoryDialog,
+    { enableOnTags: ["INPUT"] },
+    [onCreate]
+  );
+
+ ...
+
+};
+```
+The ` {enableOnTags: ["INPUT"] } ` argument enables the use of the hotkey when an input tag is focused.
