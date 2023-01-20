@@ -164,6 +164,12 @@ In general, the packages which play the largest roles are Typescript, React, Red
 - [@types/uuid](https://www.npmjs.com/package/@types/uuid)
     - Typescript type definitions for the [uuid](https://github.com/uuidjs/uuid) package.
 
+### Runtime Type Checking
+- [io-ts](https://gcanti.github.io/io-ts/)
+    - Type checking at runtime for I/O data (e.g. project files); works well with static Typescript
+- [fp-ts](https://gcanti.github.io/fp-ts/)
+    - Peer dependency of `io-ts` providing Typescript oriented functional programming capabilities
+
 ## Tensorflow
 - [@tensorflow/tfjs](https://www.tensorflow.org/js)
     - [TensorFlow](https://www.tensorflow.org/) for the browser.
