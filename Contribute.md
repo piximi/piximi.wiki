@@ -8,7 +8,7 @@ All code changes should be done in a separate branch and submitted as a pull req
 
 ![xkcd_commit](https://imgs.xkcd.com/comics/git_commit.png)
 
-We use a modified form of [conventional commit messages](https://www.conventionalcommits.org/en/v1.0.0/)
+We use a custom commit style, loosely based on but not adherent to [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
 The top line (subject) should be prefixed with a `[<tag1>, <tag2>, ...]`, where a tag can be one of:
 * `fix` (bug fix)
