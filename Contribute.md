@@ -1,5 +1,7 @@
 # Version Control
 
+Additional info in [private wiki](https://new.ipwiki.app/piximi).
+
 ## Pull requests
 
 All code changes should be done in a separate branch and submitted as a pull request, before they are incorporated into the `main` production branch.
