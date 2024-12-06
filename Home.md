@@ -1,1 +1,1 @@
-**TODO**: Overarching vision of Piximi, intended audience, etc
+Piximi is an application that runs entirely from your browser and requires no installation and minimal setup. Our vision for Piximi is to provide an intuitive application for the annotation, segmentation, classification and measurement of images.
