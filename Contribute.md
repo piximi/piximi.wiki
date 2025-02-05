@@ -53,74 +53,37 @@ If relevant tag related issues, or resolved issues. For example:
 
 # Packages
 
-Last updated: `12/1/2021`
+Last updated: `2/5/2025`
 
 Below is a list of packages used by Piximi along with their general use. Where necessary, the motivation behind including a given package has been elaborated, and its integration within Piximi described.
 
 ## Primary Packages
 
-Piximi was initially created with [create-react-app with typescript and redux toolkit](https://redux-toolkit.js.org/tutorials/typescript). Additional packages were installed and incorporated as needed.
+In general, the packages which play the largest roles are Typescript, React, Redux (as well as the Redux Toolkit wrapper), MUI, and Tensorflow.js. Proficiency is needed with each in order to understand and develop on the codebase.
 
-In general, the packages which play the largest roles are Typescript, React, Redux (as well as the Redux Toolkit wrapper), Saga, MUI, and Tensorflow.js. Proficiency is needed with each in order to understand and develop on the codebase.
+## Dependencies
 
-## React + Redux
+#### React
+
 - [react](https://www.npmjs.com/package/react)
-    - [React]((https://reactjs.org/)) is a library for creating user interfaces.
+    - [React]((https://react.dev/) is a library for creating user interfaces.
     - The `react` package contains only the functionality necessary to define React components.
     - It is used together with a React renderer, `react-dom`, which targets the web.
     - Piximi: Used throughout the app.
 - [react-dom](https://www.npmjs.com/package/react-dom)
     - Entry point to the DOM and server renderers for React.
     - Piximi: Used throughout the app.
-- [react-scripts](https://www.npmjs.com/package/react-scripts)
-    - Includes scripts and configuration used by [Create React App](https://github.com/facebook/create-react-app).
 - [react-router-dom](https://reactrouter.com/)
     - Client-side routing for React.
-    - Annotator is a separate route from the main view in Piximi.
-    - Classifier and Segmenter will be nested routes within the main view of Piximi.
-- [@react-hook/resize-observer](https://www.npmjs.com/package/@react-hook/resize-observer)
-    - A [React hook](https://reactjs.org/docs/hooks-intro.html) that fires a callback whenever `ResizeObserver` detects a change to its size.
-- [react-async-hook](https://www.npmjs.com/package/react-async-hook)
-    - A [React hook](https://reactjs.org/docs/hooks-intro.html) that handles fetches, mutations, cancellations, and [API race conditions](https://sebastienlorber.com/handling-api-request-race-conditions-in-react)
-- [react-color](http://casesandberg.github.io/react-color/)
-    - A Collection of 13 Color Pickers (e.g. Sketch, Photoshop, Chrome, Github, Twitter, Material Design)
-    - Piximi: used to pick colors for categories (classification labels)
-- [React DND](https://react-dnd.github.io/react-dnd/about)
-    - [react-dnd](https://www.npmjs.com/package/react-dnd)
-        - Set of utilities for implementing Drag and drop interfaces in React.
-    - [react-dnd-html5-backend](https://react-dnd.github.io/react-dnd/about)
-        - Enables `react-dnd` to access the [HTML 5 Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API).
-    - Piximi: used for dragging and dropping files into and within the annotator.
-    - **TODO**: integrate app-wide (e.g. dragging and dropping images into and within within the image grid).
-- [react-i18next](https://www.npmjs.com/package/react-i18next)
-    - React integration with i18next.
-    - Piximi: not currently used to any meaningful degree.
-    - **TODO**: REMOVE (for now), or work to integrate it app-wide.
-- (canvas) [react-konva](https://www.npmjs.com/package/react-konva)
-    - Canvas oriented library for drawing complex canvas graphics using React.
-    - It provides declarative and reactive bindings to the [Konva Framework](https://konvajs.org/).
-    - Is a peer dependency of the `konva` package.
-    - Piximi: Used by the annotator for working with HTML5 canvas library.
-- (canvas) [react-konva-utils](https://www.npmjs.com/package/react-konva-utils)
-    - Components and hooks for react-konva apps.
-    - Has peer dependencies of `konva` and `react-konva`.
-   - **TODO**: REMOVE, not used.
-- [use-dropbox-chooser](https://www.npmjs.com/package/use-dropbox-chooser)
-    - React hook for dropbox file chooser.
-    - Piximi: Used in `UploadButton` component for uploading images directly from [Dropbox](https://www.dropbox.com/).
-- [use-image](https://www.npmjs.com/package/use-image)
-    - Custom React Hook for loading images.
-    - Piximi: Used to create DOM image elements with passed in url, and pass the resulting element to Konva.
-- [use-sound](https://www.npmjs.com/package/use-sound)
-    - Custom React Hook for sound effects.
-    - Piximi: Used in the annotator for sound effects. Loads mp3s and plays them when creating/deleting annotations.
-    - **TODO**: Implement app-wide (e.g. training complete).
+    - Annotator and Measurements are separate routes from the main view in Piximi.
+
+#### State Management
+
 - [@reduxjs/toolkit](https://redux-toolkit.js.org/)
     - The official, opinionated, batteries-included toolset for efficient Redux development.
     - Wrapper around [Redux](https://redux.js.org/), which offers an opinionated, batteries-included toolset and API.
     - Helps slim down boilerplate redux code, and simplify configuration of the store.
     - Piximi: Used throughout the app.
-    - NOTE: Redux toolkit comes with [thunk](https://github.com/reduxjs/redux-thunk), which has little to no use within Piximi. Instead, the use of `saga` is favored.
 - [react-redux](https://react-redux.js.org/)
     - React bindings for [Redux](https://redux.js.org/).
     - Has peer dependency of `@reduxjs/toolkit`.
@@ -129,99 +92,11 @@ In general, the packages which play the largest roles are Typescript, React, Red
     - Logger middleware for Redux actions.
     - Note: Must be last middleware in chain.
     - Piximi: Used throughout the app to log action dispatches to console.
-- [redux-saga](https://redux-saga.js.org/)
-    - Redux middleware which acts as a side effect manager, for asynchronous actions and more.
-    - Piximi: Used by the classifier. See [Sagas](https://github.com/piximi/prototype/wiki/Code-Structure#sagas).
+- [immer](https://www.npmjs.com/package/immer)
+	- Simplifies immutable state management with a mutable-like API.
+	- Reduces boilerplate in complex state updates.
 
-## Typescript
-- [typescript](https://www.typescriptlang.org/) 
-    - Static type analysis for JavaScript.
-
-### Types
-- [@types/file-saver](https://www.npmjs.com/package/@types/file-saver)
-    - Typescript type definitions for `FileSaver.js`
-    - For use with `file-saver` package.
-- [@types/jest](https://www.npmjs.com/package/@types/jest)
-    - Typescript type definitions for [Jest](https://jestjs.io/)
-- [@types/node](https://www.npmjs.com/package/@types/node)
-    - Typescript type definitions for [Node.js](https://nodejs.org/en/)
-- [@types/numeral](https://www.npmjs.com/package/@types/numeral)
-    - Typescript type definitions for [Numeral.js](http://numeraljs.com/)
-    - For use with `numeral` package.
-- [@types/react-dom](https://www.npmjs.com/package/@types/react-dom)
-    - Typescript type definitions for [React](https://reactjs.org/).
-    - For use with the `react-dom` package.
-- [@types/react](https://www.npmjs.com/package/@types/react)
-    - Typescript type definitions for [React](https://reactjs.org/).
-    - For use with the `react` package.
-- [@types/react-color](https://www.npmjs.com/package/@types/react-color)
-    - Typescript type definitions for the [react-color](https://github.com/casesandberg/react-color/) package.
-- [@types/react-redux](https://www.npmjs.com/package/@types/react-redux)
-    - Typescript type definitions for the [react-redux](https://github.com/reduxjs/react-redux) package.
-- [@types/react-vis](https://www.npmjs.com/package/@types/react-vis)
-    - Typescript type definitions for the [react-vis](https://github.com/uber/react-vis#readme) package.
-- [@types/redux-logger](https://www.npmjs.com/package/@types/redux-logger)
-    - Typescript type definitions for the [redux-logger](https://github.com/LogRocket/redux-logger) package.
-- [@types/lodash](https://www.npmjs.com/package/@types/lodash)
-    - Typescript type definitions for [Lo-Dash](https://lodash.com/).
-    - For use with the `lodash` package.
-- [@types/uuid](https://www.npmjs.com/package/@types/uuid)
-    - Typescript type definitions for the [uuid](https://github.com/uuidjs/uuid) package.
-
-### Runtime Type Checking
-- [io-ts](https://gcanti.github.io/io-ts/)
-    - Type checking at runtime for I/O data (e.g. project files); works well with static Typescript
-- [fp-ts](https://gcanti.github.io/fp-ts/)
-    - Peer dependency of `io-ts` providing Typescript oriented functional programming capabilities
-
-## Tensorflow
-- [@tensorflow/tfjs](https://www.tensorflow.org/js)
-    - [TensorFlow](https://www.tensorflow.org/) for the browser.
-    - WebGL Hardware-accelerated JavaScript library for training and deploying machine learning models.
-    - The [tfjs monorepo](https://github.com/tensorflow/tfjs) contains the logic and scripts combining several packages, including `@tensorflow/tfjs` and `@tensorflow/tfjs-vis`.
-    - Piximi: Used by the classifier and segmenter to train models, and perform inference.
-- [@tensorflow/tfjs-vis](https://github.com/tensorflow/tfjs/tree/master/tfjs-vis)
-    - Library for in browser visualization intended for use with Tensorflow.js.
-    - Piximi: Used by the classifier and segmenter to visualize model performance in training.
-- (dev) [@tesnorflow/tfjs-node](https://www.npmjs.com/package/@tensorflow/tfjs-node)
-    - CPU TensorFlow.Js for node.js
-    - Use in testing only.
-
-
-## Testing
-Testing in Piximi currently has low code coverage. The short-term plan is to begin implementing unit tests on components; while the longer term plan is to move to continuous integration and test-driven development.
-
-- [@testing-library/dom](https://www.npmjs.com/package/@testing-library/dom)
-    - Companion library for [Testing-Library](https://testing-library.com/).
-    - A DOM Testing Library for testing DOM nodes.
-- [@testing-library/jest-dom](https://testing-library.com/docs/ecosystem-jest-dom/)
-    - Companion library for [Testing-Library](https://testing-library.com/).
-    - Allows the use of [Jest](https://jestjs.io/) to write tests that assert various things about the state of a DOM.
-    - Provides custom DOM element (jest) matchers used to extend jest.
-- [@testing-library/react](https://www.npmjs.com/package/@testing-library/react)
-    - Companion library for [Testing-Library](https://testing-library.com/).
-    - A React Testing Library providing testing utilities for the React DOM.
-- [@testing-library/user-event](https://www.npmjs.com/package/@testing-library/user-event)
-    - Companion library for [Testing-Library](https://testing-library.com/).
-    - `user-event` tries to simulate real events that would happen in the browser as the user interacts with it.
-- (dev) [jest-canvas-mock](https://github.com/hustcc/jest-canvas-mock#readme)
-    - Mock canvas when running unit test cases with jest.
-
-## Development Tools
-- [@sentry/react](https://docs.sentry.io/platforms/javascript/guides/react/)
-    - [Sentry](https://sentry.io/welcome/) provides error tracking and performance monitoring.
-    - `@sentry/react` is an SDK enabling automatic reporting of errors and exceptions.
-    - Wrapper around [@sentry/browser](https://www.npmjs.com/package/@sentry/browser) with added functionality related to React.
-    - **TODO**: `@sentry/tracing` should be added?
-- (dev) [husky](https://typicode.github.io/husky/#/)
-    - Git hooks.
-    - Used to lint commit messages, run tests, lint code, etc. when committing and pushing.
-- (dev) [lint-staged](https://www.npmjs.com/package/lint-staged)
-    - Run linters against staged git files.
-- (dev) [prettier](https://prettier.io/)
-    - Opinionated code formatter, enforcing consistent code styling by parsing the code and re-printing it with its own rules.
-
-## Styling
+#### React Components & Utilities
 Pixmi makes heavy use of [MUI](https://mui.com) for styling.
 
 - [@mui/material](https://mui.com/)
@@ -237,46 +112,79 @@ Pixmi makes heavy use of [MUI](https://mui.com) for styling.
     - Emotion's [Styled](https://emotion.sh/docs/styled) API for `@emotion/react`.
     - Emotion is the default styling solution for MUI.
     - Well be used in favor of `@mui/styles` (below) by Piximi for defining the styles (CSS) for most components.
-- [@mui/styles](https://mui.com/styles/basics/)
-    - Legacy styling solution for MUI.
-    - Not compatible with React.StrictMode or React 18.
-    - Piximi: Although it is considered Legacy by MUI, Piximi currently makes heavy use of `@mui/styles` for defining the styles (CSS) that the themes from `@mui/material` rely on.
-    - Will be replaced with MUI's `styled`, which makes use of `@emotion/styled` (above).
-- [@mui/lab](https://mui.com/components/about-the-lab/)
-    - Laboratory for new MUI components, not yet ready to move to MUI core.
-    - Pixmi: Used for various segmenter related components, non of which are yet integrated into the application.
-- [material-ui-popup-state](https://www.npmjs.com/package/material-ui-popup-state)
-    - Integrates with MUI.
-    - Takes care of the boilerplate for common Menu, Popover and Popper use cases.
-    - Provides a Custom React Hook that keeps track of the local state for a single popup, and functions to connect trigger, toggle, and popover/menu/popper components to the state.
-    - Pixmi: used throughout application.
-- [@mui/icons-material](https://mui.com/components/material-icons/)
+- [@mui/x-data-grid](https://www.npmjs.com/package/@mui/x-data-grid)
+	- High-performance, customizable table component with sorting, filtering, and pagination.
+	- Optimized for large datasets with virtual scrolling.
+	- Piximi: Used to display measurement data.
+- [@mui/x-tree-view](https://www.npmjs.com/package/@mui/x-tree-view)
+	- Hierarchical tree view component for displaying nested data structures.
+	- Supports keyboard navigation and lazy loading.
+	- Piximi: Used to display measurement and split options.
+-  [@mui/icons-material](https://mui.com/components/material-icons/)
     - Provides Google [Material icons](https://fonts.google.com/icons) packaged as a set of MUI [SvgIcon](https://mui.com/api/svg-icon/) components.
     - Has peer dependency of `@mui/material`.
     - Pixmi: Used throughout application for various icons.
-
-## Canvas
+- [@fontsource/material-icons](https://www.npmjs.com/package/@fontsource/material-icons)
+	- Self-hosted Material Icons font, eliminating external CDN dependencies.
+	- Supports variable font weights and subsets.
+	- Used in Storybooks
+- [@fontsource/roboto](https://www.npmjs.com/package/@fontsource/roboto)
+	- Self-hosted Roboto font package for consistent typography.
+- [react-error-boundary](https://www.npmjs.com/package/react-error-boundary)
+	- Provides error boundaries to catch React component errors gracefully.
+	- Allows custom error fallback UI and logging.
+- [react-resizable-panels](https://www.npmjs.com/package/react-resizable-panels)
+	- React component for creating resizable split panels in UIs.
+	- Supports dynamic layout changes with smooth resizing.
+	- Piximi: Used to separate measurement plots and controls.
+- [react-window](https://www.npmjs.com/package/react-window)
+	- Virtualized list and grid components for rendering large datasets efficiently.
+	- Helps prevent performance issues when dealing with thousands of DOM nodes.
+	- Piximi: Used to display images in the main image grid.
 - [konva](https://konvajs.org/)
     - HTML5 2d Canvas library for desktop and mobile applications.
     - Used alongside `react-konva`.
     - **TODO**: Evaluate `draggable: true` against React DND.
     - Pixmi: Used heavily by the annotator for various type definitions needed for the use of `react-konva`.
+- [react-konva](https://www.npmjs.com/package/react-konva)
+    - Canvas oriented library for drawing complex canvas graphics using React.
+    - It provides declarative and reactive bindings to the [Konva Framework](https://konvajs.org/).
+    - Is a peer dependency of the `konva` package.
+    - Piximi: Used by the annotator for working with HTML5 canvas library.
+-  [react-color](http://casesandberg.github.io/react-color/)
+    - A Collection of 13 Color Pickers (e.g. Sketch, Photoshop, Chrome, Github, Twitter, Material Design)
+    - Piximi: used to pick colors for categories (classification labels)
+- [React DND](https://react-dnd.github.io/react-dnd/about)
+    - [react-dnd](https://www.npmjs.com/package/react-dnd)
+        - Set of utilities for implementing Drag and drop interfaces in React.
+    - [react-dnd-html5-backend](https://react-dnd.github.io/react-dnd/about)
+        - Enables `react-dnd` to access the [HTML 5 Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API).
+    - Piximi: used for dragging and dropping files into and within the annotator.
+    - **TODO**: integrate app-wide (e.g. dragging and dropping images into and within within the image grid).
 
-## Utilities
-- [lodash](https://lodash.com/)
-    - A utility library.
-    - Piximi: Used throughout application, particularly in the annotator.
-- [numeral](http://numeraljs.com/)
-    - Format and manipulate numbers.
-    - Piximi: Used for some minor string formatting.
-- [uuid](https://www.npmjs.com/package/uuid)
-    - For the creation of [RFC4122](https://www.ietf.org/rfc/rfc4122.txt) UUIDs
-    - Piximi: Used throughout the application to assign categories and images unique ids.
-- [i18next](https://www.i18next.com/)
-    - Internationalization-framework.
-    - **TODO**: REMOVE, or work to integrate it.
+#### Data Visualization & Charting (Nivo)
+- [@nivo/core](https://www.npmjs.com/package/@nivo/core)
+	- Core utilities for building customizable data visualizations with React.
+	- Provides animations, interactivity, and theme support.
+- [@nivo/colors](https://www.npmjs.com/package/@nivo/colors)
+	- Color schemes and utilities for consistent Nivo chart styling.
+	- Supports categorical and sequential color scales.
+- [@nivo/heatmap](https://www.npmjs.com/package/@nivo/heatmap)
+	- Heatmap chart component for visualizing dense matrix-like data.
+- [@nivo/line](https://www.npmjs.com/package/@nivo/line)
+	- Line chart component for displaying trends and time-series data.
+- [@nivo/marimekko](https://www.npmjs.com/package/@nivo/marimekko)
+	- Marimekko chart component for showing categorical distributions.
+- [@nivo/scales](https://www.npmjs.com/package/@nivo/scales)
+	- Scale utilities for adjusting axes and data mapping in Nivo charts.
+	- Supports linear, logarithmic, and time scales.
+- [@nivo/scatterplot](https://www.npmjs.com/package/@nivo/scatterplot)
+	- Scatterplot component for visualizing point-based datasets.
+- [@nivo/swarmplot](https://www.npmjs.com/package/@nivo/swarmplot)
+	- Swarm plot component for displaying grouped and distributed points.
+	- Helps visualize density and clustering in datasets.
 
-### File Utilities
+#### File I/O & Data Handling
 - [file-saver](https://www.npmjs.com/package/file-saver)
     - Package for [FileSaver.js](https://github.com/eligrey/FileSaver.js)
     - [Saving generated files on the client-side](https://eligrey.com/blog/saving-generated-files-on-the-client-side/).
@@ -284,28 +192,219 @@ Pixmi makes heavy use of [MUI](https://mui.com) for styling.
 - [jszip](https://www.npmjs.com/package/jszip)
     - A library for creating, reading and editing .zip files with JavaScript.
     - Piximi: Used by the annotator for exporting annotations.
+- [zarr](https://www.npmjs.com/package/zarr)
+	- Library for reading and writing chunked, compressed N-dimensional arrays.
+	- Piximi: Used when saving projects.
+- [dicom-parser](https://www.npmjs.com/package/dicom-parser)
+	- Efficient DICOM (Digital Imaging and Communications in Medicine) file parser.
+	- Enables reading metadata and pixel data from medical images.
 
-### Image Utilities
+
+#### Image Handling
 - [image-js](https://www.npmjs.com/package/image-js)
     - Advanced image processing and manipulation in JavaScript.
     - Piximi: Used by the annotator for the bulk of its image processing.
+-  
 
-### Algorithm Utilities
+#### Algorithms & Utilities
+
+- [@tensorflow/tfjs](https://www.tensorflow.org/js)
+    - [TensorFlow](https://www.tensorflow.org/) for the browser.
+    - WebGL Hardware-accelerated JavaScript library for training and deploying machine learning models.
+    - The [tfjs monorepo](https://github.com/tensorflow/tfjs) contains the logic and scripts combining several packages, including `@tensorflow/tfjs` and `@tensorflow/tfjs-vis`.
+    - Piximi: Used by the classifier and segmenter to train models, and perform inference.
+- [@tensorflow/tfjs-vis](https://github.com/tensorflow/tfjs/tree/master/tfjs-vis)
+    - Library for in browser visualization intended for use with Tensorflow.js.
+    - Piximi: Used by the classifier and segmenter to visualize model performance in training.
+- [lodash](https://lodash.com/)
+    - A utility library.
+    - Piximi: Used throughout application, particularly in the annotator.
+- [uuid](https://www.npmjs.com/package/uuid)
+    - For the creation of [RFC4122](https://www.ietf.org/rfc/rfc4122.txt) UUIDs
+    - Piximi: Used throughout the application to assign categories and images unique ids.
+- [imjoy-rpc](https://www.npmjs.com/package/imjoy-rpc)
+	- Remote procedure call framework for communication between different environments.
+	- Used to run some segmentation models as well
+- [semver](https://www.npmjs.com/package/semver)
+	- Implements semantic versioning logic for version comparisons.
+	- Piximi: Used to maintain compatibility between Piximi projects created using previous versions of Piximi
+- [stacktrace-js](https://www.npmjs.com/package/stacktrace-js)
+	- Extracts stack traces from JavaScript errors for better debugging.
+	- Supports stack trace parsing across multiple browsers.
 - [ngraph](https://github.com/anvaka/ngraph)
     - Set of graph related algorithms.
     - [ngraph.graph](https://www.npmjs.com/package/ngraph.graph)
         - Graph data structure.
-    - [ngraph.path](https://github.com/anvaka/ngraph.path)
-        - Fast path finding for arbitrary graphs.
     - Piximi: Used in the annotator for the magnetic annotation tool.
 - [ts-priority-queue](https://www.npmjs.com/package/ts-priority-queue)
     - Provides an O(log n) approach to priority queue insertions and removals.
     - Written for use with Typescript.
     - Pixmi: Used in the annotator.
-
-## Misc
+-  [fp-ts](https://gcanti.github.io/fp-ts/)
+    - Peer dependency of `io-ts` providing Typescript oriented functional programming capabilities
+-  [io-ts](https://gcanti.github.io/io-ts/)
+    - Type checking at runtime for I/O data (e.g. project files); works well with static Typescript
+-  [memoize-one](https://www.npmjs.com/package/memoize-one)
+	- Memoization utility that only recalculates results when inputs change.
+	- Useful for optimizing expensive computations in React components.
+-  [use-sound](https://www.npmjs.com/package/use-sound)
+    - Custom React Hook for sound effects.
+    - Piximi: Used in the annotator for sound effects. Loads mp3s and plays them when creating/deleting annotations.
+    - **TODO**: Implement app-wide (e.g. training complete).
 - [web-vitals](https://github.com/GoogleChrome/web-vitals)
     - The web-vitals library is a tiny (~1K), modular library for measuring all the [Web Vitals](https://web.dev/vitals/) metrics on real users, in a way that accurately matches how they're measured by Chrome and reported to other Google tools.
+
+## Dev Dependencies
+
+#### Linting & Code Formatting
+
+- ESLint & Prettier-related
+	- [eslint](https://www.npmjs.com/package/eslint)
+		- JavaScript linter enforcing best practices and coding standards.
+		- Highly customizable with plugins and rule configurations.
+	- [@eslint/js](https://www.npmjs.com/package/@eslint/js)
+		- Core ESLint package containing fundamental JavaScript rules.
+		- Required as a dependency for ESLint configurations.
+	-  [prettier](https://www.npmjs.com/package/prettier)
+	    - Opinionated code formatter, enforcing consistent code styling by parsing the code and re-printing it with its own rules.
+	- [eslint-config-prettier](https://www.npmjs.com/package/eslint-config-prettier)
+		- Disables conflicting ESLint rules when using Prettier for formatting.
+		- Ensures ESLint focuses on code quality rather than code style.
+	- [eslint-plugin-prettier](https://www.npmjs.com/package/eslint-plugin-prettier)
+		- Runs Prettier as an ESLint rule, enforcing formatting during linting.
+		- Helps unify formatting and linting into a single workflow.
+	- [eslint-plugin-react](https://www.npmjs.com/package/eslint-plugin-react)
+		- Provides React-specific linting rules for better code quality.
+		- Enforces best practices like hooks rules and prop validation.
+	-  [eslint-plugin-storybook](https://www.npmjs.com/package/eslint-plugin-storybook)
+		- ESLint rules specific to Storybook best practices.
+		- Helps maintain consistency in writing and organizing stories.
+-  TypeScript Linting
+	- [@typescript-eslint/eslint-plugin](https://www.npmjs.com/package/@typescript-eslint/eslint-plugin)
+		- Provides TypeScript-specific linting rules, extending ESLint capabilities.
+		- Helps enforce TypeScript best practices like type safety and no implicit any.
+	- [@typescript-eslint/parser](https://www.npmjs.com/package/@typescript-eslint/parser)
+		- Allows ESLint to understand TypeScript syntax and types.
+		- Enables TypeScript linting without removing type annotations.
+	- [typescript-eslint](https://www.npmjs.com/package/typescript-eslint)
+		- Enforces best practices like hooks rules and prop validation.
+		- Supports rules for TypeScript-specific features like interfaces and generics.
+
+#### TypeScript & Type Definitions
+
+-  Type Definitions (@types/...)
+	- [@types/file-saver](https://www.npmjs.com/package/@types/file-saver)
+	    - Typescript type definitions for `FileSaver.js`
+	    - For use with `file-saver` package.
+	- [@types/node](https://www.npmjs.com/package/@types/node)
+	    - Typescript type definitions for [Node.js](https://nodejs.org/en/)
+	- [@types/react-dom](https://www.npmjs.com/package/@types/react-dom)
+	    - Typescript type definitions for [React](https://reactjs.org/).
+	    - For use with the `react-dom` package.
+	- [@types/react](https://www.npmjs.com/package/@types/react)
+	    - Typescript type definitions for [React](https://reactjs.org/).
+	    - For use with the `react` package.
+	- [@types/react-color](https://www.npmjs.com/package/@types/react-color)
+	    - Typescript type definitions for the [react-color](https://github.com/casesandberg/react-color/) package.
+	- [@types/react-redux](https://www.npmjs.com/package/@types/react-redux)
+	    - Typescript type definitions for the [react-redux](https://github.com/reduxjs/react-redux) package.
+	- [@types/redux-logger](https://www.npmjs.com/package/@types/redux-logger)
+	    - Typescript type definitions for the [redux-logger](https://github.com/LogRocket/redux-logger) package.
+	- [@types/lodash](https://www.npmjs.com/package/@types/lodash)
+	    - Typescript type definitions for [Lo-Dash](https://lodash.com/).
+	    - For use with the `lodash` package.
+	- [@types/uuid](https://www.npmjs.com/package/@types/uuid)
+	    - Typescript type definitions for the [uuid](https://github.com/uuidjs/uuid) package.
+	- [@types/semver](https://www.npmjs.com/package/@types/semver)
+		- Typescript type definitions for the [semver] package
+		
+- TypeScript & Utilities
+	- [typescript](https://www.typescriptlang.org/) 
+	    - Static type analysis for JavaScript.
+	- [tslib](https://www.npmjs.com/package/tslib)
+		- Runtime helper library for TypeScript transpiled output.
+	- [ts-node](https://www.npmjs.com/package/ts-node)
+		- Allows running TypeScript files directly in Node.js.
+	- [ts-prune](https://www.npmjs.com/package/ts-prune)
+		- Detects and removes unused TypeScript exports to keep codebases clean.
+		- Helps optimize build times by reducing dead code.
+
+
+#### Testing & Mocking
+Testing in Piximi currently has low code coverage. The short-term plan is to begin implementing unit tests on components; while the longer term plan is to move to continuous integration and test-driven development.
+
+- [vitest](https://www.npmjs.com/package/vitest)
+	- Vite-native test runner with Jest-compatible API and built-in coverage support.
+	- Provides fast, parallel test execution with instant feedback.
+- [happy-dom](https://www.npmjs.com/package/happy-dom)
+	- Lightweight, fast alternative to JSDOM for simulating a browser DOM environment.
+- [canvas](https://www.npmjs.com/package/canvas)
+	- Node.js implementation of the HTML5 Canvas API for rendering graphics.
+
+#### Storybook & UI Component Development
+- Storybook Core
+	- [storybook](https://www.npmjs.com/package/storybook)
+		- Isolated UI development environment supporting multiple frameworks
+		- Provides an interactive way to test, document, and showcase UI components.
+	-  [@storybook/react](https://www.npmjs.com/package/@storybook/react)
+		- Storybook integration for React components.
+		- Supports automatic prop documentation and live previews.
+	- [@storybook/react-vite](https://www.npmjs.com/package/@storybook/react-vite)
+		- Optimized Storybook setup using Vite instead of Webpack.
+		- Speeds up Storybook builds and hot reload times.
+		
+- Storybook Add-ons
+	- [@storybook/addon-essentials](https://www.npmjs.com/package/@storybook/addon-essentials)
+		- Bundles key Storybook add-ons, including Docs, Controls, and Actions.
+		- Simplifies the setup process by including common debugging tools.
+	- [@storybook/addon-interactions](https://www.npmjs.com/package/@storybook/addon-interactions)
+		- Allows testing of user interactions directly within Storybook stories.
+		- Integrates well with testing libraries.
+	- [@storybook/addon-links](https://www.npmjs.com/package/@storybook/addon-links)
+		- Enables navigation between different stories within Storybook.
+		- Useful for building UI component flows and state transitions.
+	- [@storybook/addon-themes](https://www.npmjs.com/package/@storybook/addon-themes)
+		- Adds theme-switching capabilities to Storybook for UI testing in different themes.
+		- Supports dynamic theme changes without restarting Storybook.
+	- [@storybook/blocks](https://www.npmjs.com/package/@storybook/blocks)
+		- Provides MDX-based (Markdown + JSX) documentation tools for Storybook.
+		- Allows writing rich, interactive documentation alongside UI components.
+
+#### Build & Automation Tools
+
+- Package Managers & Build Tools
+	- [pnpm](https://www.npmjs.com/package/pnpm)
+		- Uses a content-addressable store to avoid redundant package installations, saving disk space.
+		- Strict node_modules structure prevents hidden dependencies, improving project stability.
+	- [vite](https://www.npmjs.com/package/vite)
+		- Fast, modern frontend build tool with instant server start and hot module replacement (HMR).
+		- Optimized for ES modules, making it faster than traditional bundlers like Webpack.
+	- [@vitejs/plugin-react](https://www.npmjs.com/package/@vitejs/plugin-react)
+		- Official Vite plugin enabling React Fast Refresh for instant state-preserving updates.
+		- Supports automatic JSX transformation and React-specific optimizations.
+	- [vite-tsconfig-paths](https://www.npmjs.com/package/vite-tsconfig-paths)
+		- Resolves TypeScript path aliases in Vite projects automatically.
+		- Helps maintain cleaner import paths by avoiding relative imports like ../../../.
+	- [jiti](https://www.npmjs.com/package/jiti)
+		- Runtime JavaScript/TypeScript compiler, useful for dynamic imports.
+
+- Code & Git Hooks
+	-  [husky](https://typicode.github.io/husky/#/)
+	    - Git hooks.
+	    - Used to lint commit messages, run tests, lint code, etc. when committing and pushing.
+	-  [lint-staged](https://www.npmjs.com/package/lint-staged)
+	    - Run linters against staged git files.
+
+- Miscillaneous
+	- [globals](https://www.npmjs.com/package/globals)
+		- Provides a list of known global variables in different JavaScript environments.
+		- Helps prevent accidental variable name conflicts.
+
+#### Machine Learning & Data Processing
+
+- [@tesnorflow/tfjs-node](https://www.npmjs.com/package/@tensorflow/tfjs-node)
+    - CPU TensorFlow.Js for node.js
+    - Use in testing only.
 
 # Code Structure
 ## Import Order
@@ -357,229 +456,6 @@ import {} from "utils/"
 import {} from "data";
 import {} from "colorPalette";
 etc...
-```
-## Sagas
-
-Although the `createSlice` functionality of redux toolkit neatly places all reducers in one easy to see place, there are additional side effects of action dispatches. This is due to the use of the saga middleware. `src/store/sagas/rootSaga.ts` combines various listeners which watch for actions, all of which are currently related to the classifier model. On certain action dispatches, these watchers are notified and in turn call appropriate functions in order to perform some work. The benefit of this is that the work is done asynchronously. Therefore, concurrent to the normal redux flow where the reducer responsible for the action is triggered, some additional work is concurrently performed by the saga middleware.
-
-### Saga Example - fit
-
-**src/index.tsx**
-
-The main `index.tsx` file wraps the `Application` with a `Provider` from `react-redux`, passing in `productionStore`.
-
-```src/index.tsx
-  ReactDOM.render(
-  <Provider store={productionStore}>
-    ...
-    <Application />
-    ...
-  </Provider>,
-  document.getElementById("root")
-);
-```
-
-**src/store/stores/productionStore.ts**
-
-`productionStore` is a redux store that is configured with a reducers, and a set of Middleware which includes the saga middleware. The reducer is a typical redux reducer produced with redux toolkit. Saga is then run on `rootSaga` (explained below).
-
-```src/store/stores/productionStore.ts
-  export const saga = createSagaMiddleware();
-
-  const middleware: Middleware[] = [logger, saga, thunk];
-
-  const options = {
-    devTools: true,
-    enhancers: enhancers,
-    middleware: middleware,
-    preloadedState: preloadedState,
-    reducer: reducer,
-  };
-
-  export const productionStore: EnhancedStore = configureStore(options);
-
-  saga.run(rootSaga);
-```
-
-**src/store/reducer/reducer.ts**
-
-The reducer passed in to `productionStore` is a combination of reducers from various store slices created with redux toolkit. Of particular interest to the `fit` flow is the `classifierSlice`.
-
-```src/store/reducer/reducer.ts
-  const reducers = {
-    classifier: classifierSlice.reducer,
-    imageViewer: imageViewerSlice.reducer,
-    project: projectSlice.reducer,
-    settings: applicationSlice.reducer,
-    toolOptions: toolOptionsSlice.reducer,
-  };
-
-  export const reducer = combineReducers(reducers);
-```
-
-**src/store/classifier/classifierSlice.ts**
-
-Redux toolkit is used to create the `classifierSlice`, which has a set of `reducers`, including `fit`. Again, this is the typical redux flow. When an action is dispatched with type `"classfier/fit"`, the `fit` reducer receives it and the current state. Here it seems as though the state is modified directly, which is not allowed by redux since state should be immutable, but redux toolkit is using Immer in the background, so the state is not *actually* mutated. Instead the new state is returned.
-
-```src/store/classifier/classifierSlice.ts
-  export const classifierSlice = createSlice({
-    name: "classifier",
-    initialState: initialState,
-    reducers: {
-      ...
-      fit(
-        state,
-        action: PayloadAction<{
-          onEpochEnd: any;
-        }>
-      ) {
-        state.fitting = true;
-      },
-      ...
-    }
-}
-```
-
-**src/store/sagas/rootSaga.ts**
-
-The `fit` reducer in `classifierSlice` is not the only part of the code interested in `"classifier/fit"` actions. Here we have the `rootSaga` which is a combination of various sagas that watch for actions, including the `watchFitSaga`.
-
-```src/store/sagas/rootSaga.ts
-  export function* rootSaga() {
-    const effects = [
-      ...
-      fork(watchFitSaga),
-      ...
-    ];
-
-    yield all(effects);
-  }
-```
-
-**src/store/classifier/sagas/watchFitSaga.ts**
-
-The `watchFitSaga` listens for `classfierSlice.actions.fit.type`, which is the action of type `"classfier/fit"`. When this action is dispatched `fitSaga` is called.
-
-```src/store/classifier/sagas/watchFitSaga.ts
-  export function* watchFitSaga(): any {
-    yield takeEvery(classifierSlice.actions.fit.type, fitSaga);
-  }
-```
-
-**src/store/classifier/sagas/fitSaga.ts**
-
-`fitSaga` performs work related to fitting the classifier. As part of the work it calls `fit`.
-
-```src/store/classifier/sagas/fitSaga.ts
-  export function* fitSaga(action: any): any {
-    ...
-    const { fitted, status } = yield fit(compiled, data, options, onEpochEnd);
-    yield put(classifierSlice.actions.updateFitted({fitted, status}));
-```
-
-**src/store/classifier/coroutines/fit.ts**
-
-`fit` is defined in `src/store/classifier/coroutines`. Notice that it is an `async` function that returns a `Promise`. This is the benefit of using Saga. While `classifierSlice.reducers.fit` does its work synchronously, the `fitSaga` is run asynchronously. This means that we can keep interacting with the UI while the model is fitting in the background.
-
-```src/store/classifier/coroutines/fit.ts
-  export const fit = async (
-    compiled: LayersModel,
-    data: {
-      val: tensorflow.data.Dataset<{
-        xs: tensorflow.Tensor;
-        ys: tensorflow.Tensor;
-      }>;
-      train: tensorflow.data.Dataset<{
-        xs: tensorflow.Tensor;
-        ys: tensorflow.Tensor;
-      }>;
-    },
-    options: FitOptions,
-    onEpochEnd: any
-  ): Promise<{ fitted: LayersModel; status: History }> => {
-    ...
-    return { fitted: compiled, status: status };
-  }
-```
-
-**src/components/classifier/FitClassifierDialog/FitClassifierDialog.tsx**
-
-In the UI, the `FitClassifierDialogAppBar` takes the asynchronous `onFit` function as a prop. This function is responsible for dispatching the `"classifier/fit"` action.
-
-```src/components/classifier/FitClassifierDialog/FitClassifierDialog.tsx
-  export const FitClassifierDialog = (props: FitClassifierDialogProps) => {
-    const onFit = async () => {
-      ...
-      dispatch(
-        classifierSlice.actions.fit({
-          onEpochEnd: (epoch: number, logs: any) => {
-            console.info(logs);
-            console.info(epoch + ":" + logs.loss);
-          },
-        })
-      );
-    };
-
-    return (
-      <Dialog
-        disableEscapeKeyDown
-        fullScreen
-        onClose={closeDialog}
-        open={openedDialog}
-        TransitionComponent={DialogTransition}
-        style={{ zIndex: 1203 }}
-      >
-        <FitClassifierDialogAppBar
-          closeDialog={closeDialog}
-          fit={onFit}
-          openedDrawer={openedDrawer}
-          disableFitting={noCategorizedImagesAlert}
-        />
-        ...
-        <DialogContent>
-          ...
-        </DialogContent>
-      </Dialog>
-    );
-  };
-```
-
-**src/components/classifier/FitClassifierDialogAppBar/FitClassifierDialogAppBar.tsx**
-
-The `IconButton` component is given the `onFit` function as a prop. When the button is clicked in the UI the function is called and the action is dispatched. The action is received by the reducer, as in the normal redux flow, and by `watchFitSaga` registered in the Saga middleware.
-
-```src/components/classifier/FitClassifierDialogAppBar/FitClassifierDialogAppBar.tsx
-  export const FitClassifierDialogAppBar = (props: any) => {
-    ...
-
-    return (
-      <AppBar className={classes.appBar}>
-        <Toolbar>
-          ...
-          <Tooltip
-            title={
-              disableFitting
-                ? "Plaese label images before fitting a model."
-                : "Fit the model"
-            }
-            placement="bottom"
-          >
-            <span>
-              <IconButton
-                className={classes.button}
-                onClick={fit}
-                href={""}
-                disabled={disableFitting}
-              >
-                <PlayCircleOutline />
-              </IconButton>
-            </span>
-          </Tooltip>
-          ...
-        </Toolbar>
-      </AppBar>
-    );
-  };
 ```
 
 ## Documentation
