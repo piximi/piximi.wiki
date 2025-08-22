@@ -340,6 +340,10 @@ Testing in Piximi currently has low code coverage. The short-term plan is to beg
 	- Lightweight, fast alternative to JSDOM for simulating a browser DOM environment.
 - [canvas](https://www.npmjs.com/package/canvas)
 	- Node.js implementation of the HTML5 Canvas API for rendering graphics.
+- [playwright](https://playwright.dev/) 
+	- To allow end-to-end testing by simulating actions on browsers.
+- [@playwright/test](https://www.npmjs.com/package/@playwright/test) 
+	- Needed for playwright configuration file.
 
 #### Storybook & UI Component Development
 - Storybook Core
@@ -574,3 +578,108 @@ export const CreateCategoryDialog = ({
 };
 ```
 The ` {enableOnTags: ["INPUT"] } ` argument enables the use of the hotkey when an input tag is focused.
+
+# Testing
+
+End to End testing is done using Playwright and unit testing is done using Vitest.
+
+## Playwright
+Playwright is extensively used to do end-to-end testing and is suitable to simulate user actions. It’s kind of similar to React Testing Library and Vitest browser mode, as we need the application or component to be rendered and need access to the DOM. Playwright launches the whole application (so essentially renders it) in the browser and gives access to the DOM. The test cases to simulate user behaviour and test are written in Playwright in the Piximi application.
+
+
+The Playwright test configuration file that sets up end-to-end testing for a web application. Here's what it configures:
+```
+export default defineConfig({
+  testDir: "./e2e",
+  /* Run tests in files in parallel */
+  fullyParallel: true,
+  /* Fail the build on CI if you accidentally left test.only in the source code. */
+  forbidOnly: !!process.env.CI,
+  /* Retry on CI only */
+  retries: process.env.CI ? 2 : 0,
+  /* Opt out of parallel tests on CI. */
+  workers: process.env.CI ? 1 : undefined,
+  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
+  reporter: "html",
+  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+  use: {
+    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
+    trace: "on-first-retry",
+  },
+
+  /* Configure projects for major browsers */
+  projects: [
+    {
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
+    },
+
+    {
+      name: "firefox",
+      use: { ...devices["Desktop Firefox"] },
+    },
+
+    {
+      name: "webkit",
+      use: { ...devices["Desktop Safari"] },
+    },
+
+    /* Test against mobile viewports. */
+    /* TODO*/
+    // {
+    //   name: 'Mobile Chrome',
+    //   use: { ...devices['Pixel 5'] },
+    // },
+    // {
+    //   name: 'Mobile Safari',
+    //   use: { ...devices['iPhone 12'] },
+    // },
+  ],
+}); 
+```
+
+**Test Setup:**
+- Tests are located in the `./e2e` directory
+- Runs tests in parallel for faster execution
+- Prevents accidental `test.only` commits in CI environments
+
+**CI/Local Differences:**
+- CI: 2 retries on failure, single worker (no parallel execution)
+- Local: No retries, parallel execution enabled
+
+**Reporting & Debugging:**
+- Uses HTML reporter for test results
+- Captures traces only when retrying failed tests (helpful for debugging)
+
+**Browser Testing:**
+- Tests run across three major browsers: Chrome, Firefox, and Safari
+- Uses Playwright's device presets for consistent browser configurations
+- Mobile testing is prepared but commented out for future use
+
+Test cases in Playwright start by navigating the page to a URL. After that, the test can interact with the page elements. So, we need to launch our application on localhost first and then run our test cases. A sample test case would look like this:
+
+```
+test("Documenation", async () => {
+  const browser = await chromium.launch();
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto("http://localhost:3000/");
+  const documentationButton = page.getByTestId("documentation");
+  await expect(documentationButton).toHaveAttribute(
+    "href",
+    "https://documentation.piximi.app"
+  );
+  const [newTab] = await Promise.all([
+    page.context().waitForEvent("page"),
+    documentationButton.click(),
+  ]);
+  await newTab.waitForLoadState();
+  await expect(newTab).toHaveURL("https://documentation.piximi.app/intro.html");
+});
+
+```
+
+The above test case checks if the Documentation link is working properly and if it’s navigating to the correct URL.
+
+To add this to our workflow, a new GitHub workflow is added in playwright.yml. This workflow launches the application on localhost and runs the Playwright test cases.
+
