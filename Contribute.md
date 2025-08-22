@@ -588,7 +588,7 @@ Playwright is extensively used to do end-to-end testing and is suitable to simul
 
 
 The Playwright test configuration file that sets up end-to-end testing for a web application. Here's what it configures:
-```
+```typescript
 export default defineConfig({
   testDir: "./e2e",
   /* Run tests in files in parallel */
@@ -658,7 +658,7 @@ export default defineConfig({
 
 Test cases in Playwright start by navigating the page to a URL. After that, the test can interact with the page elements. So, we need to launch our application on localhost first and then run our test cases. A sample test case would look like this:
 
-```
+```typescript
 test("Documenation", async () => {
   const browser = await chromium.launch();
   const context = await browser.newContext();
